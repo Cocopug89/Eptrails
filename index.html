@@ -397,7 +397,7 @@ a.btn { text-align: center; text-decoration: none; } /* 9 Dec 2026, g: a link st
 .wp-sheet::after { bottom: 0; background-position: center bottom; }
 .wp-sheet > * { position: relative; z-index: 1; }
 .wp-sheet .logos { gap: calc(8 * var(--u)); }
-.wp-sheet .logo img { height: calc(42 * var(--u)); }
+.wp-sheet .logo img { height: calc(76 * var(--u)); } /* 10 Dec 2026: 42 to 76, two logos now (EPCG and the festival, which the Handbook requires legible on all promotion) */
 .wp-sheet .ph-logo { width: max(76px, calc(86 * var(--u))); min-height: calc(42 * var(--u)); padding: calc(3 * var(--u)) 4px; border-color: var(--epcg-petrol); }
 /* 10 Nov 2026 (Jason: "add national trust to the front cover"): a fourth partner. The row stays on one line: the placeholder
    boxes share what width there is (each up to its old size) and their names wrap inside them, so the welcome never gets a
@@ -1237,7 +1237,7 @@ body { background: var(--epcg-paper); }
 /* The opening screen stays on Petrol (Jason, 9 Dec 2026: "Opening screen keep as petrol"): its ground, first paint, sponsor
    tiles and install button keep their white and Petrol as before; only the screens behind it are Warm paper. */
 </style>
-<script src="boot.js?v=next-2026-12-10d"></script>
+<script src="boot.js?v=next-2026-12-10f"></script>
 </head>
 <body>
 <!-- 5 Nov 2026: the icon set, Lucide 1.68.0 (ISC licence, credited on About), self-hosted as an inline sprite: 31 glyphs, drawn
@@ -1505,8 +1505,10 @@ body { background: var(--epcg-paper); }
   <div id="about-pitstop"></div>
   <!-- 9 Dec 2026: Engineers Australia is thanked here instead of carrying its logo (Perry Beor's advice to Jason: an
        acknowledgement, not a branded product). Its walking tour guides are sources on trails B and C. -->
-  <h3>Thanks</h3>
-  <p class="small">With thanks to Engineers Australia, whose engineering heritage walking tours several of these stops draw on.</p>
+  <!-- 10 Dec 2026 (Jason): every partner organisation named here, and the festival named in full (Handbook p5) -->
+  <h3>Acknowledgements</h3>
+  <p class="small">The East Perth Trails are part of the Lotterywest Boorloo Heritage Festival 2027, run by the City of Perth and supported by Lotterywest.</p>
+  <p class="small">With thanks to our partners: Engineers Australia, whose engineering heritage walking tours several of these stops draw on; the National Trust of WA, for its support of the walk around the East Perth Cemeteries and the stories on its fence; and the City of Perth, whose Local Heritage Survey 2022 is a source for many stops.</p>
   <h3>Trail photos</h3>
   <p id="home-credit" class="small"></p>
   <h3>Icons</h3>
@@ -1703,6 +1705,6 @@ Some of these icons derive from Feather, copyright (c) 2013 to present Cole Bemi
     <div class="sheet-head"><svg id="gen-icon" class="ic" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><h2 id="gen-title" tabindex="-1"></h2><button id="gen-close" class="ib sheet-x" type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
   <div id="gen-body" class="sheet-body"></div>
 </dialog>
-<script type="module" src="app.js?v=next-2026-12-10d"></script>
+<script type="module" src="app.js?v=next-2026-12-10f"></script>
 </body>
 </html>
