@@ -8,7 +8,7 @@
 // bragging rights only: no letters, secret words, finish codes, venue card, badge or pin. The prototype's letters, codes
 // and saved progress (eph.v1, eph.v2) are not read: this build starts clean under its own key.
 
-const VERSION = 'next-2026-12-10g'; // must match version.txt; check.py compares every copy
+const VERSION = 'next-2026-12-10h'; // must match version.txt; check.py compares every copy
 // Phase 5 (3 Nov 2026): trails B and C (walk and talk), trail D (the Gecko Art Walk: walk, and the kids' gecko count, a
 // kids' version with its own stops and route and no answers), held stops (walk.held), artist credits, real handoffs.
 // ept.v1 (4 Nov 2026): {v: 1, cur, who: 'kids' | 'walk', welcome: {id, at}, safety: {trail id: 'start' | stop id},
@@ -2044,7 +2044,7 @@ function legParts(leg, toName, num) {
   if (!leg || !leg.steps || !leg.steps.length || !leg.geo || leg.geo.length < 2) return [];
   legNow = { geo: leg.geo, num };
   return [el('div', { id: 'leg-map', role: 'img', 'aria-label': `Map of this leg, about ${Math.round(leg.m / 10) * 10} metres, to ${toName}` }, legSvg(leg.geo, num)),
-    stepsList(leg, toName), el('p', { class: 'cite', 'data-from-map': '' }, 'Steps from the map, not yet walked.')];
+    stepsList(leg, toName), (T && T.walked) ? null : el('p', { class: 'cite', 'data-from-map': '' }, 'Steps from the map, not yet walked.')].filter(Boolean); // 10 Dec 2026: none on a walked trail
 }
 // after a sheet that borrowed the one map closes, the map goes back to the screen's own box
 function mapBack() {
@@ -2154,7 +2154,7 @@ function renderLeg(ver, fromId) {
     body.append(el('div', { id: 'legscr-map', role: 'img', 'aria-label': `Map of this walk, about ${Math.round(leg.m / 10) * 10} metres, to ${L.toName}` }, legSvg(leg.geo, L.num)), ol);
   }
   body.append(mapsLink(L.next, L.next ? L.toName : null, ver) || '');
-  if (leg) body.append(el('p', { class: 'cite', 'data-from-map': '' }, 'Steps from the map, not yet walked.'));
+  if (leg && !(T && T.walked)) body.append(el('p', { class: 'cite', 'data-from-map': '' }, 'Steps from the map, not yet walked.')); // 10 Dec 2026: none on a walked trail
   barBack(L.back, L.backLabel);
   if (!kids) { $('bar-map').href = `#${T.id}-walk`; $('bar-map').setAttribute('aria-label', 'Map and all walk stops'); }
   barNext(L.here, 'I\'m here', L.hereLabel, { icon: 'map-pin', wide: true });
