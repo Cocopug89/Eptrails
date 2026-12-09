@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>East Perth Trails (preview)</title>
+<meta name="description" content="Short heritage trails in East Perth for the Boorloo Heritage Festival, April 2027, each with its start, transport and parking. Presented by the East Perth Community Group. Preview build.">
+<meta name="theme-color" content="#F5ECC2"><!-- Warm paper cream, --epcg-cream -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EP Trails">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/brushup.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* TOKENS BEGIN: values copied unchanged from _build/epcg-tokens.css (the EPCG design system). check.py compares them. */
+:root {
+  --epcg-petrol: #004F71;
+  --epcg-blue:   #00A3E0;
+  --epcg-sky:    #5BC2E7;
+  --epcg-teal:   #49C5B1;
+  --epcg-lime:   #CEDC00;
+  --epcg-gold:   #F2C75C;
+  --epcg-pink:   #E782A9;
+  --epcg-lilac:  #CAA2DD;
+  --epcg-ink:        #12303F;
+  --epcg-grey:       #5E7986;
+  --epcg-faint:      #9DB2BC;
+  --epcg-pale:       #EEF5F8;
+  --epcg-pale-warm:  #EAF6FB;
+  --epcg-canvas:     #F7FAFC;
+  --epcg-line:       #DBE7EE;
+  --epcg-line-soft:  #E3ECF0;
+  --epcg-border:     #E2E8EE;
+  --epcg-chip-border:#D6E7EF;
+  --epcg-note-bg:  #FFF6E2;
+  --epcg-note-ink: #6B5A1E;
+  --epcg-warn-bg:  #FBEAEA;
+  --epcg-warn:     #D64545;
+  --epcg-font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --epcg-font-display: 'BrushUp', 'Montserrat', sans-serif;
+  --epcg-size-h2: 28px;
+  --epcg-size-h3: 18px;
+  --epcg-size-lead: 18px;
+  --epcg-size-body: 15px;
+  --epcg-size-small: 13px;
+  --epcg-size-kicker: 12px;
+  --epcg-size-caption: 11px;
+  --epcg-track-kicker: 2.6px;
+  --epcg-track-tight: -0.4px;
+  --epcg-space-1: 4px;
+  --epcg-space-2: 8px;
+  --epcg-space-3: 12px;
+  --epcg-space-4: 16px;
+  --epcg-space-5: 24px;
+  --epcg-space-6: 32px;
+  --epcg-space-7: 48px;
+  --epcg-radius-panel: 4px;
+  --epcg-radius-card: 6px;
+  --epcg-radius-pill: 999px;
+  --epcg-radius-photo: 0;
+  --epcg-spectrum: linear-gradient(90deg, var(--epcg-blue) 0%, var(--epcg-teal) 30%, var(--epcg-lime) 52%, var(--epcg-gold) 72%, var(--epcg-pink) 100%);
+}
+/* TOKENS END */
+
+@font-face { font-family: 'Montserrat'; font-weight: 400; font-display: swap; src: url(fonts/montserrat-400.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: swap; src: url(fonts/montserrat-600.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: swap; src: url(fonts/montserrat-700.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 900; font-display: swap; src: url(fonts/montserrat-900.woff2) format('woff2'); }
+@font-face { font-family: 'BrushUp'; font-weight: 400; font-display: block; src: url(fonts/brushup.woff2) format('woff2'); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  background: var(--epcg-card); color: var(--epcg-ink); /* white ground: Grey type is AA on white (4.6:1) but not on canvas (4.4:1) */
+  font-family: var(--epcg-font); font-size: var(--epcg-size-body); line-height: 1.55;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+main { max-width: 560px; margin: 0 auto; padding: var(--epcg-space-5) var(--epcg-space-4) var(--epcg-space-7); }
+.screen[hidden] { display: none; }
+a { color: var(--epcg-petrol); font-weight: 600; }
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--epcg-blue); outline-offset: 2px; }
+
+.kicker { font-size: var(--epcg-size-kicker); font-weight: 700; line-height: 1.2; letter-spacing: var(--epcg-track-kicker); text-transform: uppercase; color: var(--epcg-petrol); margin: 0 0 var(--epcg-space-2); }
+.display { font-family: var(--epcg-font-display); font-weight: 400; text-transform: uppercase; color: var(--epcg-petrol); font-size: clamp(44px, 13vw, 64px); line-height: .92; letter-spacing: 1px; margin: 0; }
+h2 { font-size: var(--epcg-size-h2); font-weight: 800; line-height: 1.15; letter-spacing: var(--epcg-track-tight); color: var(--epcg-petrol); text-transform: uppercase; margin: 0 0 var(--epcg-space-3); }
+h3 { font-size: var(--epcg-size-h3); font-weight: 800; line-height: 1.3; color: var(--epcg-petrol); text-transform: uppercase; margin: var(--epcg-space-5) 0 var(--epcg-space-2); }
+.lead { font-size: var(--epcg-size-lead); font-weight: 600; line-height: 1.45; color: var(--epcg-petrol); margin: var(--epcg-space-4) 0; }
+p { margin: 0 0 var(--epcg-space-3); }
+.muted { color: var(--epcg-grey); }
+
+.small { font-size: var(--epcg-size-small); font-weight: 500; color: var(--epcg-grey); }
+
+.panel { background: var(--epcg-pale); border-left: 2.6px solid var(--epcg-petrol); border-radius: 0 var(--epcg-radius-panel) var(--epcg-radius-panel) 0; padding: var(--epcg-space-4) var(--epcg-space-5); margin: var(--epcg-space-4) 0; }
+.panel.note { background: var(--epcg-note-bg); border-left-color: var(--epcg-gold); color: var(--epcg-note-ink); }
+.panel p:last-child { margin-bottom: 0; }
+
+.btn { display: block; width: 100%; min-height: 52px; border: 0; border-radius: var(--epcg-radius-card); background: var(--epcg-petrol); color: #fff; font: inherit; font-weight: 800; font-size: 17px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; padding: var(--epcg-space-3) var(--epcg-space-4); }
+.btn[disabled] { background: var(--epcg-line); color: var(--epcg-grey); cursor: not-allowed; }
+.btn.secondary { background: var(--epcg-card); color: var(--epcg-petrol); border: 2px solid var(--epcg-petrol); }
+a.btn { text-align: center; text-decoration: none; } /* 9 Dec 2026, g: a link styled as a button (the walk-complete page) */
+#screen-walkdone .btn { margin-top: var(--epcg-space-3); } #screen-walkdone .btn .ic { vertical-align: -3px; }
+.btn + .btn { margin-top: var(--epcg-space-3); }
+
+.banner { position: sticky; top: 0; z-index: 10; background: var(--epcg-ink); color: #fff; font-weight: 600; font-size: var(--epcg-size-small); text-align: center; padding: var(--epcg-space-2) var(--epcg-space-4); }
+.banner[hidden] { display: none; }
+
+
+.colophon { text-align: center; font-size: var(--epcg-size-caption); color: var(--epcg-grey); letter-spacing: .4px; }
+
+
+#test-panel { margin-top: var(--epcg-space-6); border: 2px dashed var(--epcg-sky); background: var(--epcg-pale-warm); padding: var(--epcg-space-4); border-radius: var(--epcg-radius-panel); }
+#test-panel[hidden] { display: none; }
+#test-panel pre { white-space: pre-wrap; font-size: 12px; margin: var(--epcg-space-2) 0 0; }
+
+/* ---------- banners ---------- */
+.draft-banner { background: var(--epcg-note-bg); color: var(--epcg-note-ink); font-weight: 700; font-size: var(--epcg-size-small); text-align: center; padding: var(--epcg-space-2) var(--epcg-space-4); border-bottom: 2px solid var(--epcg-gold); }
+.draft-banner[hidden] { display: none; }
+.preview-banner { background: var(--epcg-pale); color: var(--epcg-petrol); font-weight: 700; font-size: var(--epcg-size-small); text-align: center; padding: var(--epcg-space-2) var(--epcg-space-4); border-bottom: 2px solid var(--epcg-petrol); }
+.preview-banner[hidden] { display: none; }
+
+/* ---------- hunt screens ---------- */
+/* (nav.tabs, the three-word tabs, went 5 Nov 2026: the bottom bar, #bbar, below) */
+#map, #trail-map { isolation: isolate; position: relative; z-index: 0; border: 1px solid var(--epcg-border); margin: var(--epcg-space-3) 0; background: var(--epcg-pale); }
+#map { height: 58vh; min-height: 300px; }
+#trail-map { height: 40vh; min-height: 240px; max-height: 420px; } /* Phase 5b: the map opens with a trail, not on Home (hub pages went 4 Nov 2026) */
+#map > .map-canvas, #trail-map > .map-canvas { width: 100%; height: 100%; } /* MapLibre's own CSS makes its container position: relative */
+/* ADAPTED 5 Nov 2026 (tap targets): a pin is a 44 px transparent button (its own box is the tap area, so it measures 44) with
+   the 34 px drawn circle inside it */
+.pin { position: relative; padding: 0; cursor: pointer; background: none; border: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font: 800 13px var(--epcg-font); color: #fff; }
+.pin .dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--epcg-petrol); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,40,60,.4); pointer-events: none; }
+.pin.done .dot { background: var(--epcg-teal); color: var(--epcg-ink); }
+.pin.seen .dot { background: var(--epcg-gold); color: var(--epcg-ink); } /* a walk stop already visited */
+.me { width: 16px; height: 16px; border-radius: 50%; background: var(--epcg-blue); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--epcg-blue); }
+.nudge { min-height: 1.55em; font-weight: 700; color: var(--epcg-petrol); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li a { display: flex; gap: var(--epcg-space-3); align-items: center; min-height: 64px; padding: var(--epcg-space-3) 0; border-top: 1px solid var(--epcg-line-soft); text-decoration: none; color: var(--epcg-ink); }
+.list .num { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--epcg-pale); color: var(--epcg-petrol); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.list .done .num { background: var(--epcg-teal); color: var(--epcg-ink); }
+.list .num.opt { background: var(--epcg-card); border: 2px dashed var(--epcg-petrol); }
+.list .done .num.opt { background: var(--epcg-teal); border-style: solid; border-color: var(--epcg-teal); }
+.list .t { font-weight: 700; display: block; }
+.list .d { font-size: var(--epcg-size-small); color: var(--epcg-grey); font-weight: 500; display: block; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--epcg-ink); background: var(--epcg-pale); border: 1px solid var(--epcg-chip-border); border-radius: var(--epcg-radius-pill); padding: 1px 8px; margin-left: 4px; }
+.progress { height: 8px; background: var(--epcg-line); border-radius: 4px; overflow: hidden; margin: var(--epcg-space-2) 0 var(--epcg-space-4); }
+.progress > span { display: block; height: 100%; background: var(--epcg-spectrum); }
+.frame { aspect-ratio: 4 / 3; background: var(--epcg-pale-warm); border: 4px dashed var(--epcg-sky); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--epcg-petrol); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.75; margin: var(--epcg-space-3) 0; padding: var(--epcg-space-4); }
+.task { font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--epcg-ink); margin: var(--epcg-space-4) 0; }
+.answer-row { display: flex; gap: var(--epcg-space-2); }
+.answer-row input { flex: 1; min-width: 0; min-height: 52px; font: inherit; font-size: 20px; font-weight: 700; color: var(--epcg-ink); border: 2px solid var(--epcg-grey); border-radius: var(--epcg-radius-card); padding: 0 var(--epcg-space-3); background: var(--epcg-card); }
+.answer-row .btn { width: auto; flex: 0 0 auto; }
+.choices { display: grid; gap: var(--epcg-space-2); }
+.choices button { min-height: 56px; font: inherit; font-size: 17px; font-weight: 700; color: var(--epcg-petrol); background: var(--epcg-card); border: 2px solid var(--epcg-border); border-radius: var(--epcg-radius-card); cursor: pointer; text-align: left; padding: 0 var(--epcg-space-4); }
+.choices button:active { border-color: var(--epcg-petrol); }
+.feedback { min-height: 1.55em; font-weight: 700; color: var(--epcg-ink); margin: var(--epcg-space-2) 0; }
+.hints button { background: none; border: 0; font: inherit; font-weight: 700; color: var(--epcg-petrol); text-decoration: underline; min-height: 44px; padding: 0; cursor: pointer; }
+.hints p { margin: 0 0 var(--epcg-space-2); }
+.success { border-left-color: var(--epcg-teal); }
+/* ---------- stars (4 Nov 2026, one kids' level): a Petrol star outline, filled Gold once earned (Gold is a fill only) ---------- */
+.stars { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: -3px; }
+.star { position: relative; display: inline-block; width: 24px; height: 24px; flex: 0 0 auto; background: var(--epcg-petrol); clip-path: polygon(50% 0%, 61.8% 35.4%, 98% 35.4%, 68.6% 57.3%, 79.4% 91.2%, 50% 70%, 20.6% 91.2%, 31.4% 57.3%, 2% 35.4%, 38.2% 35.4%); }
+.star::after { content: ""; position: absolute; inset: 3px; background: var(--epcg-card); clip-path: inherit; }
+.star.on::after { background: var(--epcg-gold); }
+.star.big { width: 44px; height: 44px; }
+.star.big::after { inset: 5px; }
+.star-line, .star-won { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 700; color: var(--epcg-ink); margin: var(--epcg-space-3) 0; }
+.stars-total { display: flex; align-items: center; gap: var(--epcg-space-3); font-size: 20px; font-weight: 700; color: var(--epcg-petrol); margin: var(--epcg-space-3) 0; }
+.stars-total b { font-size: 40px; font-weight: 900; }
+.stars-list { list-style: none; margin: 0; padding: 0; }
+.stars-list li { display: flex; justify-content: space-between; align-items: center; gap: var(--epcg-space-3); padding: 10px 0; border-top: 1px solid var(--epcg-line-soft); font-weight: 600; color: var(--epcg-ink); }
+.list .stars { display: flex; margin-top: 4px; }
+.bonus { border-left-color: var(--epcg-gold); }
+.bonus h3 { margin-top: 0; }
+.bonus-photo { display: block; width: 100%; height: auto; border-radius: var(--epcg-radius-panel); margin-top: var(--epcg-space-2); }
+.bonus .small { color: var(--epcg-ink); }
+#start-note { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* ---------- additional reading (4 Nov 2026): a stop's sources and voice note in one sheet. ADAPTED 5 Nov 2026: opened from the
+   book icon in the top bar; the sheet is the one sheet component (.sheet, below); sources are 44 px rows ---------- */
+#read-stop { margin: 0 0 var(--epcg-space-2); font-weight: 700; color: var(--epcg-ink); }
+.sheet .sources { list-style: none; padding: 0; margin: 0 0 var(--epcg-space-3); font-size: var(--epcg-size-small); }
+.sheet .sources li { margin: 0; border-top: 1px solid var(--epcg-line-soft); }
+.sheet .sources li > a, .sheet .sources li > span { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.35; color: var(--epcg-petrol); }
+.sheet .sources li > span { color: var(--epcg-ink); font-weight: 500; }
+.maps-btn { margin-top: var(--epcg-space-3); min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.cite { font-size: var(--epcg-size-caption); color: var(--epcg-grey); letter-spacing: .4px; }
+.panel .cite { color: var(--epcg-ink); } /* the solved panel is Pale, where Grey type falls short of AA */
+.tray { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--epcg-space-4) 0; }
+.tray span { width: 40px; height: 52px; border: 2px solid var(--epcg-border); border-radius: var(--epcg-radius-panel); display: flex; align-items: center; justify-content: center; font-family: var(--epcg-font-display); font-size: 30px; color: var(--epcg-petrol); background: var(--epcg-card); }
+.tray span.gap { width: 14px; border: 0; background: none; }
+.tray span.opt { border-style: dashed; }
+.maplibregl-map { font-family: var(--epcg-font); }
+/* ADAPTED 5 Nov 2026 (tap targets): MapLibre's own CSS loads after this block (app.js adds it when a map first opens) and set
+   the zoom buttons back to 29 px; one more class in the selector wins whatever the order */
+.maplibregl-map .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+.maplibregl-map .maplibregl-ctrl-attrib-button { width: 44px; height: 44px; background-position: center; background-repeat: no-repeat; background-size: 24px 24px; } /* 05c: one "i", not a tiled smudge */
+.maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact { min-height: 44px; }
+.maplibregl-ctrl-attrib { font-size: 11px; }
+/* 9 Dec 2026: the points-of-interest switch and card. Pressed: Petrol fill, white eye. Type on white is Petrol, Ink or Grey only */
+.poi-ctrl button { display: flex; align-items: center; justify-content: center; color: var(--epcg-ink); }
+.poi-ctrl button[aria-pressed="true"] { background: var(--epcg-petrol); color: #fff; }
+.poi-ctrl button .ic { width: 22px; height: 22px; }
+.poi-card p { margin: 0; }
+.poi-card .poi-photo { display: block; width: 100%; height: auto; border-radius: 6px; }
+.poi-card .poi-credit { font-size: 11px; color: var(--epcg-grey); margin: 4px 0 8px; }
+.poi-card .poi-kind { font-size: 12px; font-weight: 600; color: var(--epcg-grey); }
+.poi-card .poi-name { font-weight: 700; color: var(--epcg-ink); margin-top: 2px; }
+.poi-card .poi-line { font-size: 14px; color: var(--epcg-ink); margin-top: 6px; }
+.poi-card .poi-go { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--epcg-petrol); }
+.maplibregl-ctrl-attrib a { display: inline-block; min-height: 44px; line-height: 44px; }
+.block-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+.restore-box { margin: var(--epcg-space-5) 0; border-top: 1px solid var(--epcg-line-soft); padding-top: var(--epcg-space-3); }
+
+/* ---------- home: a tile per trail and a tile per hub, no map (Phase 5b, 3 Nov 2026) ---------- */
+.home-top { display: flex; align-items: center; gap: var(--epcg-space-3); margin-bottom: var(--epcg-space-3); }
+.home-top img { height: 38px; width: auto; }
+.home-top .kicker { margin: 0; font-size: 11px; letter-spacing: 1.8px; }
+.event-line[hidden] { display: none; }
+.landing .display { font-size: clamp(40px, 12vw, 60px); }
+.home-lead { font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--epcg-petrol); margin: var(--epcg-space-3) 0 0; }
+/* ---------- Home's trails, as a carousel (4 Nov 2026, Jason: "the image is taking up the prime real estate when it should be
+   our trails - since it's tall and skinny - make the trails a carousel that scrolls horizontally and wraps at both ends").
+   One tall card per trail, nearly the screen's width, the next and the last peeking in at the sides. The track is a native
+   horizontal scroller with mandatory scroll snap (a swipe moves one card: scroll-snap-stop always). It runs edge to edge (the
+   main column's side padding is taken back). THE WRAP: two copies of the last two cards sit before A and two copies of the
+   first two after H (.clone, aria-hidden, never focusable); when a swipe or an arrow comes to rest on a copy, app.js moves the
+   scroll position to the real card it copies in the same frame, and since the two look the same, nothing seems to move. The
+   arrows and dots are plain buttons. Under reduced motion nothing animates: an arrow or dot moves at once. */
+.car { margin: var(--epcg-space-3) calc(-1 * var(--epcg-space-4)) var(--epcg-space-2); }
+.car-track { --peek: 18px; --gap: 10px; position: relative; display: flex; gap: var(--gap); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px calc(var(--peek) + var(--gap)) 10px; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track:focus-visible { outline: 3px solid var(--epcg-blue); outline-offset: -3px; }
+.slide { flex: 0 0 100%; min-width: 0; display: flex; scroll-snap-align: center; scroll-snap-stop: always; }
+/* ADAPTED 5 Nov 2026 (tap targets): every dot is a 44 x 44 button (8 dots fit 352 px), so the arrows ride on the carousel's
+   sides, over the peek of the next and last cards, at the height of the photograph */
+.car { position: relative; }
+.car-ctrl { display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.car-arrow { position: absolute; z-index: 2; top: 92px; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--epcg-card); color: var(--epcg-petrol); border: 2px solid var(--epcg-petrol); border-radius: 50%; cursor: pointer; box-shadow: 0 1px 4px rgba(0,40,60,.3); }
+#car-prev { left: 2px; } #car-next { right: 2px; }
+.car-arrow svg { width: 22px; height: 22px; }
+.car-dots { display: flex; justify-content: center; flex-wrap: nowrap; min-width: 0; }
+.car-dot { flex: 0 0 auto; width: 44px; height: 44px; padding: 0; background: none; border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.car-dot::before { content: ""; display: block; width: 10px; height: 10px; border-radius: 5px; background: var(--epcg-grey); transition: width .2s ease, background-color .2s ease; } /* Grey: 4.6:1 on white, a visible control */
+.car-dot[aria-current="true"]::before { width: 22px; background: var(--epcg-petrol); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* A card: the trail's photograph on top, then its colour as a band carrying its letter (a fill: Ink type on it, white on
+   Petrol), then Petrol, Ink and Grey type on white, the only three that may carry type on white */
+.tcard { flex: 1 1 auto; display: flex; flex-direction: column; text-decoration: none; color: var(--epcg-ink); background: var(--epcg-card); border: 2px solid var(--epcg-border); border-radius: var(--epcg-radius-card); overflow: hidden; box-shadow: 0 2px 8px rgba(0, 40, 60, .12); }
+.tcard:focus-visible { outline-offset: -5px; }
+.tcard .cstars { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: var(--epcg-petrol); margin-top: var(--epcg-space-2); }
+.tcard .cstars .star { width: 20px; height: 20px; }
+.tcard:active { transform: translateY(1px); }
+.tcard .band { display: flex; align-items: center; justify-content: space-between; gap: var(--epcg-space-2); background: var(--trail, var(--epcg-pale)); color: var(--trail-ink, var(--epcg-petrol)); padding: var(--epcg-space-2) var(--epcg-space-3); min-height: 44px; font-weight: 800; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; }
+.tcard .badge { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--epcg-card); color: var(--epcg-petrol); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; letter-spacing: 0; }
+.tcard.soon .band { background: var(--epcg-pale); color: var(--epcg-grey); }
+.tcard .body { display: flex; flex-direction: column; gap: 2px; padding: var(--epcg-space-3); flex: 1 1 auto; }
+.tcard .t { display: block; font-weight: 800; font-size: 18px; line-height: 1.25; color: var(--epcg-petrol); text-transform: uppercase; letter-spacing: .2px; margin-bottom: var(--epcg-space-1); }
+.tcard.soon .t { color: var(--epcg-grey); }
+.tcard .d { display: block; font-size: var(--epcg-size-small); color: var(--epcg-grey); font-weight: 600; line-height: 1.4; }
+.tcard .d.m { color: var(--epcg-ink); font-weight: 700; }
+.tcard .vers { display: flex; flex-wrap: wrap; gap: 4px; margin-top: var(--epcg-space-2); }
+.tcard .v { font-size: 11px; font-weight: 700; letter-spacing: .3px; line-height: 1.3; color: var(--epcg-ink); background: var(--epcg-pale); border: 1px solid var(--epcg-chip-border); border-radius: var(--epcg-radius-pill); padding: 2px 8px; }
+.tcard .v.later { color: var(--epcg-grey); background: var(--epcg-card); border-style: dashed; } /* not .off: that is the "not on this phone" note */
+/* ADAPTED 5 Nov 2026 (Home, review item 4): Kids | Grown-ups as one segmented control with icons, no helper paragraphs. The
+   chosen half is Petrol with white type (8.9:1); the other is white with Petrol type */
+.who-box { margin: var(--epcg-space-3) 0 var(--epcg-space-2); }
+.who-btns { display: grid; grid-template-columns: repeat(2, 1fr); border: 2px solid var(--epcg-petrol); border-radius: var(--epcg-radius-pill); overflow: hidden; }
+.who-btn { min-height: 48px; font: inherit; cursor: pointer; background: var(--epcg-card); color: var(--epcg-petrol); border: 0; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.who-btn + .who-btn { border-left: 2px solid var(--epcg-petrol); }
+.who-btn .ic { width: 22px; height: 22px; flex: none; }
+.who-btn .t { font-weight: 900; font-size: 14px; letter-spacing: .6px; text-transform: uppercase; }
+.who-btn[aria-pressed="true"] { background: var(--epcg-petrol); color: #fff; }
+/* fix round, 5 Nov 2026 (Jason: "the stars counter should really just go onto the kids toggle bauble"): the all-trails star total
+   as a small badge inside the Kids button, a star and the number, hidden at zero. Inline in the button's one line, so Home never
+   grows or scrolls because of it. Ink on Pale either way the button is pressed. */
+.who-stars { display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--epcg-pale); color: var(--epcg-ink); font: 900 13px/1.3 var(--epcg-font); letter-spacing: 0; }
+.who-stars[hidden] { display: none; }
+.who-stars .star { width: 15px; height: 15px; }
+.who-btn:focus-visible { outline-offset: -5px; outline-color: var(--epcg-lime); }
+.time-panel { border: 2px solid var(--epcg-petrol); border-left-width: 8px; border-radius: var(--epcg-radius-card); background: var(--epcg-card); padding: var(--epcg-space-2) var(--epcg-space-3); margin: 0 0 var(--epcg-space-3); }
+.time-panel p { margin: 0; color: var(--epcg-ink); }
+.time-panel b { color: var(--epcg-petrol); }
+.tcard .d.tn { color: var(--epcg-ink); }
+.switch-link { display: inline-block; min-height: 44px; line-height: 44px; font-size: var(--epcg-size-small); font-weight: 600; color: var(--epcg-petrol); text-decoration: underline; } /* 4 Nov 2026: one quiet link, the rare switch */
+.kids-trail { margin: var(--epcg-space-2) 0 0; }
+.kids-soon { margin: 0 0 var(--epcg-space-3); font-weight: 700; color: var(--epcg-ink); }
+.tcard .p { display: block; font-size: var(--epcg-size-small); color: var(--epcg-petrol); font-weight: 700; margin-top: var(--epcg-space-2); }
+/* ---------- the welcome (Phase 5b; reworked 4 Nov 2026: "use our petrol as the main background, and animate it with our
+   mascot duck"). Full-screen Petrol with white type (8.9:1) and the reverse mark; Lime for the kicker (5.9:1 on Petrol);
+   the partner row under the festival line.
+   ADAPTED 4 Nov 2026 (welcome fit). Jason, on his phone: "intro splash screen doesnt fit on my phone screen, sponsors are a
+   scroll down and outside the petrol colour area". The welcome is now exactly one screen tall (100dvh, with 100svh and
+   100vh fallbacks) and never scrolls on a phone from 360 x 640 up, browser bar or not. THE SIZING RULE: every length in
+   the welcome is a multiple of one unit, --u, which is 1px on a screen with room for the whole design (about 760 px of
+   height and 390 px of width) and shrinks in proportion below that:
+     --u = min(1px, (the screen's height less its safe areas less 110px) / 650, (the screen's width less 10px) / 380)
+   (the design needs 739 px of height at 1px; the 110 px holds back room for the floors below, which stop text and the
+   button shrinking with the rest on the shortest screens)
+   so the parchment, the duck, the type and the gaps all shrink together, and the words wrap the same way at every size.
+   Floors keep it readable and usable where the unit gets small: the button is never under 44 px tall, and no text is
+   under 11 px. The duck room above the parchment shrinks a little faster than the rest (it gives first). The sponsors
+   sit on the Petrol at the foot of the same screen: "Supported by" in Lime (5.9:1 on Petrol) over white rounded tiles,
+   the logo slots (a placeholder's name in Petrol on white; real logos go on the same white tiles). No white band. */
+/* ADAPTED 4 Nov 2026 (the install button, and the spare height on tall phones): the unit's three terms are now variables.
+   --need is the design's height in units (650; 715 with the install row, which adds a 48-unit button, its line and gaps);
+   --hold is the height kept back for the floors (110 px; 128 px with the install row, whose button and line have floors of
+   their own); --umax lets the design grow past 1 px a unit, up to 1.12, where a tall phone has height to spare: the width
+   term still caps it, so on a 390 px phone it stays at 1 and on a 430 px phone it reaches about 1.1. */
+.welcome { --wh: 100vh; --avail: calc(var(--wh) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  --need: 650; --hold: 110px; --umax: 1.12px;
+  --u: max(.55px, min(var(--umax), calc((var(--avail) - var(--hold)) / var(--need)), calc((100vw - 10px) / 380)));
+  position: fixed; top: 0; left: 0; right: 0; height: var(--wh); z-index: 1300; background: var(--epcg-petrol); color: #fff; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+@supports (height: 100svh) { .welcome { --wh: 100svh; } }
+@supports (height: 100dvh) { .welcome { --wh: 100dvh; } }
+.welcome.can-install { --need: 715; --hold: 128px; }
+.welcome[hidden] { display: none; }
+.welcome:focus { outline: none; }
+.welcome .kicker { color: var(--epcg-petrol); font-size: max(11px, calc(12 * var(--u))); letter-spacing: calc(2.6 * var(--u)); margin: calc(10 * var(--u)) 0 0; }
+.welcome-title { color: var(--epcg-petrol); font-size: calc(33 * var(--u)); margin: calc(6 * var(--u)) 0; overflow-wrap: break-word; }
+.welcome-dates { font-size: max(13px, calc(16 * var(--u))); font-weight: 700; line-height: 1.3; color: var(--epcg-ink); margin: 0; }
+.rule { height: 2.6px; border-radius: 2px; background: var(--epcg-spectrum); margin: var(--epcg-space-4) 0; }
+.welcome .rule { width: 70%; margin: calc(10 * var(--u)) auto; }
+/* the presenters: "Presented by" and then each name on its own short centred line, an optional detail under a name */
+.welcome-by { color: var(--epcg-ink); margin: 0; }
+.welcome-by[hidden], .welcome-dates:empty { display: none; }
+.welcome-by p { margin: 0; line-height: 1.3; }
+.welcome-by .by-label { font-size: max(12px, calc(13 * var(--u))); font-weight: 600; margin-bottom: calc(2 * var(--u)); }
+.welcome-by .by-name { font-size: max(13px, calc(15.5 * var(--u))); font-weight: 800; }
+.welcome-by .by-detail { font-size: max(11px, calc(12.5 * var(--u))); font-weight: 600; color: var(--epcg-petrol); }
+#welcome-go { margin-top: calc(14 * var(--u)); min-height: max(44px, calc(52 * var(--u))); padding: 0 var(--epcg-space-4); font-size: max(15px, calc(17 * var(--u))); }
+#welcome-go:focus-visible { outline: 3px solid var(--epcg-ink); outline-offset: 3px; }
+/* 4 Nov 2026, the install button (Jason: "add that as a button next to begin hunt - the webapp works a lot better without the
+   browser bars"). Directly under "Explore the trails" (side by side does not fit at 360 px), the secondary style, with its one
+   line of reason under it. Sized in --u like everything else in the welcome, with the same floors (44 px, 11 px). */
+.welcome-install { margin-top: calc(9 * var(--u)); }
+.welcome-install[hidden] { display: none; }
+#install-btn { min-height: max(44px, calc(48 * var(--u))); padding: 0 var(--epcg-space-3); font-size: max(13px, calc(14.5 * var(--u))); letter-spacing: .6px; background: #fff; }
+#install-btn:focus-visible { outline: 3px solid var(--epcg-ink); outline-offset: 3px; }
+.install-why { margin: calc(5 * var(--u)) 0 0; font-size: max(11px, calc(12.5 * var(--u))); font-weight: 600; line-height: 1.3; color: var(--epcg-ink); text-wrap: balance; }
+/* A screen under 600 px tall (a small phone with its browser bars) cannot fit the row's reason line as well: it stays as the
+   button's description for screen readers (aria-describedby), and the duck gives a little more room (it shrinks faster). */
+@media (max-height: 600px) {
+  .welcome.can-install .install-why { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .welcome.can-install .wparch { --dw: calc(125 * var(--u) - (1px - var(--u)) * 75); }
+}
+/* the iPhone how-to: white, Petrol and Ink type, Lime as a ring in the drawing only. ADAPTED 5 Nov 2026: one of the sheets */
+.ios-steps { list-style: none; counter-reset: st; margin: 0; padding: 0; }
+.ios-steps li { counter-increment: st; display: grid; grid-template-columns: 34px 1fr; gap: 6px var(--epcg-space-3); align-items: start; padding: var(--epcg-space-3) 0; border-top: 1px solid var(--epcg-line-soft); }
+.ios-steps li:first-child { border-top: 0; }
+.ios-steps li::before { content: counter(st); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--epcg-petrol); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.ios-steps p { margin: 0; color: var(--epcg-ink); line-height: 1.45; }
+.ios-steps b { color: var(--epcg-petrol); }
+.ios-pic { display: block; width: 200px; max-width: 100%; height: auto; }
+.ios-pic.sq { width: 64px; }
+.logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--epcg-space-3); }
+.logos[hidden] { display: none; }
+.logo img { display: block; height: 56px; width: auto; }
+.ph-logo { display: flex; align-items: center; justify-content: center; width: 100px; min-height: 52px; padding: 6px 8px; border: 2px solid rgba(255,255,255,.9); border-radius: var(--epcg-radius-panel); }
+.ph-name { font-size: 12px; font-weight: 700; line-height: 1.25; color: #fff; text-align: center; }
+.welcome-band { flex: none; position: relative; z-index: 1; background: transparent; padding: calc(6 * var(--u)) var(--epcg-space-4) calc(14 * var(--u) + env(safe-area-inset-bottom)); text-align: center; }
+.welcome-band[hidden] { display: none; }
+.welcome-band p { margin: 0 0 calc(7 * var(--u)); font-size: max(11px, calc(12 * var(--u))); font-weight: 700; line-height: 1.2; letter-spacing: var(--epcg-track-kicker); text-transform: uppercase; color: var(--epcg-lime); }
+.welcome-band .logos { gap: calc(10 * var(--u)); }
+.welcome-band .logo { display: flex; align-items: center; justify-content: center; width: auto; background: #fff; border: 0; border-radius: var(--epcg-radius-panel); min-width: calc(112 * var(--u)); min-height: max(34px, calc(46 * var(--u))); padding: calc(5 * var(--u)) calc(10 * var(--u)); box-shadow: 0 2px 8px rgba(0, 20, 30, .25); }
+.welcome-band .logo img { height: max(24px, calc(34 * var(--u))); }
+.welcome-band .ph-name { color: var(--epcg-petrol); font-size: max(11px, calc(12.5 * var(--u))); }
+/* ---------- the intro (4 Nov 2026, Jason: "flying in with a treasure map in its beak, drops the scroll and it unfurls into
+   our intro screen vertically"; art: "paper rolls, duck stays on screen he's our mascot").
+   What follows is the FINISHED welcome: the paper-roll parchment on Petrol with the welcome's words on it, the duck settled
+   above it. app.js plays the intro with Web Animations whose last frame is exactly this layout, so Skip, the natural end and
+   prefers-reduced-motion (no animation at all) all land here. Placement numbers from Working files/art/intro/intro art
+   notes.md, in units of the roll's width (760 at file size): the surface's top edge 120 below the top roll's top edge, inset
+   35; the bottom roll's top edge 39 above the surface's bottom edge. Type on the parchment is Petrol or Ink only (its
+   cream centre gives Petrol about 6.9:1, Ink about 10.9:1, Grey only 3.6:1). Every picture here is decorative and sits in an
+   aria-hidden box. ---------- */
+/* ADAPTED 4 Nov 2026 (welcome fit): the roll's width --pw is 380 units of --u (380 px with room, less on a short or
+   narrow screen; was min(380px, 100vw - 10px), which never shrank for height). The duck's width --dw is 125 units less
+   a little more as --u falls (the duck gives first), and the room above the parchment follows the duck. */
+.welcome-in { position: relative; z-index: 1; width: 100%; margin: auto; padding: calc(6 * var(--u)) 5px calc(4 * var(--u)); text-align: center; }
+.wparch { --pw: max(calc(380 * var(--u)), min(300px, calc(100vw - 10px))); --dw: calc(125 * var(--u) - (1px - var(--u)) * 40); position: relative; width: var(--pw); margin: calc(var(--dw) * 377 / 440 - var(--pw) * .048) auto 0; padding-top: calc(var(--pw) * 120 / 760); }
+.wp-roll img { display: block; width: 100%; height: auto; }
+.wp-top { position: absolute; top: 0; left: 0; width: 100%; z-index: 3; }
+.wp-bot { position: relative; z-index: 3; margin-top: calc(var(--pw) * -39 / 760); }
+.wp-shade { position: absolute; z-index: -1; left: 7%; right: 7%; bottom: -10px; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 20, 30, .42), rgba(0, 20, 30, 0)); }
+.wp-clip { position: relative; z-index: 1; overflow: hidden; margin: 0 calc(var(--pw) * 35 / 760 - 18px); padding: 0 18px; }
+.wp-sheet { position: relative; min-height: calc(var(--pw) * .95); padding: calc(var(--pw) * 42 / 760 + 8 * var(--u)) calc(18 * var(--u)) calc(var(--pw) * 39 / 760 + 12 * var(--u)); background: url(assets/intro/parchment-surface-tile.webp) center top / 100% auto repeat-y; box-shadow: 0 16px 30px rgba(0, 25, 38, .45); }
+.wp-sheet::before, .wp-sheet::after { content: ""; position: absolute; left: 0; right: 0; height: calc(var(--pw) * 692 / 760 * 1080 / 692 / 3); background: url(assets/intro/parchment-surface.webp) center top / 100% auto no-repeat; }
+.wp-sheet::before { top: 0; }
+.wp-sheet::after { bottom: 0; background-position: center bottom; }
+.wp-sheet > * { position: relative; z-index: 1; }
+.wp-sheet .logos { gap: calc(8 * var(--u)); }
+.wp-sheet .logo img { height: calc(42 * var(--u)); }
+.wp-sheet .ph-logo { width: max(76px, calc(86 * var(--u))); min-height: calc(42 * var(--u)); padding: calc(3 * var(--u)) 4px; border-color: var(--epcg-petrol); }
+/* 10 Nov 2026 (Jason: "add national trust to the front cover"): a fourth partner. The row stays on one line: the placeholder
+   boxes share what width there is (each up to its old size) and their names wrap inside them, so the welcome never gets a
+   second row of partners and never scrolls (welcome-fit) */
+.wp-sheet .logos { flex-wrap: nowrap; }
+.wp-sheet .logo { flex: 0 1 auto; min-width: 0; }
+.wp-sheet .ph-logo { flex: 1 1 0; width: auto; max-width: max(76px, calc(86 * var(--u))); }
+.wp-sheet .ph-name { color: var(--epcg-ink); font-size: max(11px, calc(11.5 * var(--u))); }
+/* the duck, settled: the front-on ta-da pose perched on the top roll, a little left of centre (clear of Skip, top right,
+   while the intro plays). tada-a (wings up) is registered on tada-b's head: its head centre (184, 87) of 373 x 440 over
+   tada-b's (238, 72) of 440 x 377, at 95% scale */
+.wp-duck { position: absolute; z-index: 4; width: var(--dw); aspect-ratio: 440 / 377; left: calc(50% - var(--dw) / 2 - var(--pw) * .12); top: calc(var(--pw) * .05 - var(--dw) * 377 / 440); } /* ADAPTED 4 Nov 2026 (welcome fit): sized by --dw, feet on the roll as before */
+.wp-duck .d-bob { position: absolute; inset: 0; }
+.wp-duck img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.wp-duck .t-a { left: 14.4%; top: -2.8%; width: 80.6%; opacity: 0; }
+.wp-duck .wp-shade { left: 22%; right: 26%; bottom: -6px; height: 14px; }
+/* the flight layer: the duck in flight, the falling scroll, shadows, dust and sparkles. Nothing in it shows at rest. */
+.wp-fly { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.wp-fly > * { position: absolute; left: 0; top: 0; opacity: 0; }
+.f-duck { width: calc(var(--pw) * .55); aspect-ratio: 520 / 536; transform-origin: 0 0; }
+.f-duck .f-bob, .f-duck .f-tilt { position: absolute; inset: 0; }
+.f-duck .f-tilt { transform-origin: 72.9% 39.2%; } /* the head, (379, 210) of 520 x 536 */
+.f-duck img, .f-scroll img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.f-scroll { width: var(--pw); aspect-ratio: 1; transform-origin: 50% 50%; }
+.f-shadow { width: calc(var(--pw) * .9); height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 20, 30, .5), rgba(0, 20, 30, 0)); transform-origin: 50% 50%; }
+.f-dshadow { width: 110px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 20, 30, .35), rgba(0, 20, 30, 0)); }
+.f-fx { transform-origin: 50% 50%; }
+/* the motes: a few pale sparkles far behind, drifting the other way as the duck flies (depth). Behind the parchment at rest. */
+.wfx { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.wfx img { position: absolute; height: auto; opacity: .3; }
+/* Skip: from the first frame of the intro, top right, Petrol so it reads over the parchment too */
+.welcome-skip { position: fixed; z-index: 2; top: calc(env(safe-area-inset-top) + 10px); right: calc(env(safe-area-inset-right) + 10px); min-height: 44px; min-width: 72px; padding: 0 16px; background: var(--epcg-petrol); color: #fff; border: 2px solid #fff; border-radius: var(--epcg-radius-pill); font: 800 14px var(--epcg-font); letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.welcome-skip[hidden] { display: none; }
+.welcome-skip:focus-visible { outline: 3px solid var(--epcg-lime); outline-offset: 3px; }
+.welcome.playing { overflow: hidden; }
+.welcome.pre .wparch > :not(.wp-fly), .welcome.pre .welcome-band, .welcome.pre .wfx { opacity: 0; }
+.link-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-weight: 700; color: var(--epcg-petrol); text-decoration: underline; cursor: pointer; }
+#about-welcome[hidden] { display: none; }
+body.welcoming { overflow: hidden; }
+.home-links { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--epcg-space-5); padding-top: var(--epcg-space-2); }
+.home-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--epcg-size-small); }
+
+/* ---------- trail page: the version picker (the hub cards went on 4 Nov 2026) ---------- */
+.trail-meta { font-weight: 600; color: var(--epcg-grey); margin: 0 0 var(--epcg-space-3); }
+.picker { display: grid; gap: var(--epcg-space-3); margin: var(--epcg-space-4) 0; }
+.pick { display: flex; flex-direction: column; justify-content: center; gap: var(--epcg-space-1); min-height: 88px; text-decoration: none; padding: var(--epcg-space-3) var(--epcg-space-4); background: color-mix(in srgb, var(--accent) 14%, #fff); border: 2px solid var(--epcg-petrol); border-top: 6px solid var(--accent); border-radius: 0 0 var(--epcg-radius-card) var(--epcg-radius-card); }
+.pick .t { font-weight: 900; font-size: 19px; letter-spacing: .5px; text-transform: uppercase; color: var(--epcg-petrol); }
+.pick .d { font-weight: 700; font-size: 14px; color: var(--epcg-ink); }
+.pick.soon { background: var(--epcg-card); border-color: var(--epcg-border); border-top-color: var(--epcg-faint); }
+.pick.soon .t { color: var(--epcg-grey); }
+/* 4 Nov 2026 (hub cards go): each version's one start line, where it starts (Ink, bold) and how to get there (Ink), on Pale
+   with a Teal rule, as the hub card was; Ink on Pale passes AA at 14 px */
+.start-line { background: var(--epcg-pale); border-left: 2.6px solid var(--epcg-teal); border-radius: 0 var(--epcg-radius-panel) var(--epcg-radius-panel) 0; padding: var(--epcg-space-2) var(--epcg-space-4); margin: var(--epcg-space-3) 0; color: var(--epcg-ink); }
+.start-line p { margin: 0; font-size: 14px; line-height: 1.45; }
+.start-line .w { font-weight: 800; }
+.fitscreen .start-line { margin: 6px 0; padding: 5px 10px; }
+.fitscreen .start-line p { font-size: 13px; line-height: 1.35; }
+.fitscreen .duck-hero { margin: var(--epcg-space-2) 0; } /* 4 Nov 2026: room for the start line, so Start stays on a 390 x 844 screen */
+.rev-switch { margin-top: 0; }
+.handoff { border-top: 1px solid var(--epcg-line-soft); margin-top: var(--epcg-space-5); padding-top: var(--epcg-space-2); }
+
+/* ---------- the kids' start: one screen, no scrolling ---------- */
+body.fit { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+body.fit main { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; padding-top: var(--epcg-space-3); padding-bottom: var(--epcg-space-2); }
+body.fit main > .screen { overflow-y: auto; }
+.fitscreen:not([hidden]) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.fitscreen .back { margin-bottom: 0; min-height: 36px; }
+.fitscreen .display { font-size: clamp(40px, 12vw, 60px); }
+.home-safety { flex: 0 0 auto; font-size: var(--epcg-size-small); line-height: 1.45; padding: var(--epcg-space-2) var(--epcg-space-3); margin: var(--epcg-space-3) 0 0; } /* the safety line, per trail (23 Sep 2026 ruling, per trail since Phase 2) */
+#stop-safety .home-safety { margin: 0 0 var(--epcg-space-3); } /* once, on a poster-QR walker's first stop (26 Sep 2026) */
+.duck-hero { flex: 1 1 0; min-height: 56px; max-height: 32vh; width: 100%; object-fit: contain; margin: var(--epcg-space-3) 0; }
+.kids-switch { display: flex; flex-wrap: wrap; gap: 0 var(--epcg-space-4); justify-content: center; margin: var(--epcg-space-2) 0 0; }
+.kids-switch:empty { display: none; }
+button.linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--epcg-petrol); text-decoration: underline; cursor: pointer; }
+.home-note { min-height: 1.5em; margin: var(--epcg-space-2) 0 0; text-align: center; }
+.fitscreen .home-links { margin-top: auto; }
+/* ---------- the stop picture (ADAPTED 5 Nov 2026, review item 1: task first). Veiled, it is a slim strip under the answers:
+   the photo greyed and blurred, "Photo opens when you solve it" on a white pill, the duck on the strip looking for the clue. A
+   right answer grows the strip to the whole photo (.opening, the height set from the picture's own shape), opens the colour,
+   and the duck hops off; solved, the photo sits under the title as the reward. Reduced motion: a cut, no growing. ---------- */
+.veil { margin: var(--epcg-space-3) 0; }
+.veil .hold { position: relative; overflow: hidden; height: 120px; border: 1px solid var(--epcg-border); background: var(--epcg-pale); transition: height .9s ease; }
+.veil img.photo, .veil .frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border: 0; }
+.veil img.photo { filter: grayscale(1) blur(6px) opacity(.5); transform: scale(1.06); transition: filter .9s ease, transform .9s ease; }
+.veil .frame { filter: grayscale(1) opacity(.5); padding: 0; font-size: 0; }
+.veil .strip { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 112px 0 12px; }
+.veil .strip span { display: inline-flex; align-items: center; gap: 8px; background: var(--epcg-card); color: var(--epcg-petrol); border-radius: var(--epcg-radius-pill); padding: 6px 12px; font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; line-height: 1.25; box-shadow: 0 1px 3px rgba(0,40,60,.2); }
+.veil .strip .ic { width: 20px; height: 20px; }
+.veil img.duck-veil { position: absolute; right: 8px; bottom: 2px; width: 100px; height: auto; filter: drop-shadow(0 2px 4px rgba(0,40,60,.35)); transition: opacity .6s ease, transform .8s ease; }
+.veil.opening .hold { height: var(--open-h, 260px); }
+.veil.open .hold { height: auto; background: none; }
+.veil.open img.photo, .veil.open .frame { position: static; height: auto; object-fit: contain; filter: none; transform: none; }
+.veil.open .frame { aspect-ratio: 4 / 3; font-size: 12px; display: flex; }
+.veil.opening img.photo { filter: none; transform: none; }
+.veil.open .strip, .veil.opening .strip { display: none; }
+.veil.open img.duck-veil, .veil.opening img.duck-veil { opacity: 0; transform: translateY(-60%); pointer-events: none; }
+.veil figcaption { font-size: var(--epcg-size-caption); letter-spacing: .4px; color: var(--epcg-grey); margin-top: 4px; }
+.veil .wobble { animation: wobble .5s ease; }
+@keyframes wobble { 20% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); } }
+/* ---------- walk and talk (Phase 3a) ---------- */
+#walk-map { isolation: isolate; position: relative; z-index: 0; border: 1px solid var(--epcg-border); margin: var(--epcg-space-3) 0; background: var(--epcg-pale); height: 40vh; min-height: 240px; max-height: 420px; }
+#walk-map > .map-canvas { width: 100%; height: 100%; }
+.walk-photo { margin: 0 0 var(--epcg-space-3); }
+.walk-photo img, .walk-photo .frame { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--epcg-border); border-radius: var(--epcg-radius-photo); }
+.walk-photo figcaption { font-size: var(--epcg-size-caption); letter-spacing: .4px; color: var(--epcg-grey); margin-top: 4px; }
+.walk-text p { font-size: 16px; line-height: 1.65; color: var(--epcg-ink); }
+.walk-dir { background: var(--epcg-pale); border-left: 2.6px solid var(--epcg-gold); border-radius: 0 var(--epcg-radius-panel) var(--epcg-radius-panel) 0; padding: var(--epcg-space-3) var(--epcg-space-4); margin: var(--epcg-space-4) 0; color: var(--epcg-ink); }
+.walk-dir h3 { margin: 0 0 var(--epcg-space-1); font-size: var(--epcg-size-kicker); letter-spacing: 1.6px; }
+.walk-dir p { margin: 0; }
+.sources { font-size: var(--epcg-size-small); color: var(--epcg-grey); padding-left: 18px; margin: 0 0 var(--epcg-space-3); }
+.sources li { margin-bottom: var(--epcg-space-1); }
+.list .seen .num { background: var(--epcg-gold); color: var(--epcg-ink); }
+.words, .adult { margin: var(--epcg-space-4) 0; border-top: 1px solid var(--epcg-line-soft); padding-top: var(--epcg-space-2); }
+.words summary, .adult summary { cursor: pointer; font-weight: 800; color: var(--epcg-petrol); min-height: 44px; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
+.adult { background: var(--epcg-pale); border-top: 0; border-left: 2.6px solid var(--epcg-gold); border-radius: 0 var(--epcg-radius-panel) var(--epcg-radius-panel) 0; padding: var(--epcg-space-2) var(--epcg-space-4) var(--epcg-space-3); }
+.adult .walk-text p { font-size: 15px; }
+.adult .cite { color: var(--epcg-ink); }
+.player { margin: var(--epcg-space-3) 0 var(--epcg-space-4); }
+.player .play { display: flex; align-items: center; justify-content: center; gap: var(--epcg-space-2); width: 100%; min-height: 52px; font: inherit; font-weight: 800; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; background: var(--epcg-card); color: var(--epcg-petrol); border: 2px solid var(--epcg-petrol); border-radius: var(--epcg-radius-card); }
+.player[data-state="playing"] .play { background: var(--epcg-petrol); color: #fff; }
+.player[data-state="offline"] .play, .player[data-state="failed"] .play { color: var(--epcg-grey); border-color: var(--epcg-line); background: var(--epcg-card); }
+.player[data-state="offline"] .play { cursor: not-allowed; }
+.player .status { min-height: 1.4em; margin: var(--epcg-space-1) 0 0; font-weight: 700; font-size: var(--epcg-size-small); color: var(--epcg-ink); }
+.player .credit { margin: 0; font-size: var(--epcg-size-caption); color: var(--epcg-grey); letter-spacing: .4px; }
+.adult .player .credit { color: var(--epcg-ink); }
+.save-box { margin: var(--epcg-space-5) 0 var(--epcg-space-4); border-top: 1px solid var(--epcg-line-soft); padding-top: var(--epcg-space-3); }
+.save-box h3 { margin-top: 0; }
+.save-box .btn { font-size: 15px; }
+.save-box .progress { margin: var(--epcg-space-3) 0 var(--epcg-space-2); }
+.save-box .progress[hidden] { display: none; }
+/* 4 Nov 2026 (installing downloads everything): Save everything's voice note choice, the download banner and its question */
+.save-audio { display: flex; align-items: center; gap: var(--epcg-space-2); min-height: 44px; font-size: var(--epcg-size-small); font-weight: 600; color: var(--epcg-ink); margin: 0 0 var(--epcg-space-2); }
+.save-audio[hidden] { display: none; }
+.save-audio input { width: 22px; height: 22px; accent-color: var(--epcg-petrol); margin: 0; }
+.dl { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1350; background: var(--epcg-ink); color: #fff; padding: var(--epcg-space-3) var(--epcg-space-4) calc(var(--epcg-space-3) + env(safe-area-inset-bottom)); box-shadow: 0 -2px 8px rgba(0,40,60,.3); }
+.dl[hidden] { display: none; }
+.dl p { margin: 0; font-size: var(--epcg-size-small); font-weight: 600; }
+.dl .progress { margin: var(--epcg-space-2) 0 0; background: rgba(255,255,255,.25); }
+.dl .progress[hidden] { display: none; }
+.dl .row { display: flex; align-items: center; justify-content: space-between; gap: var(--epcg-space-3); }
+.dl button { font: inherit; font-weight: 800; color: #fff; background: none; border: 2px solid #fff; border-radius: 6px; min-height: 44px; padding: 0 14px; }
+.dl button[hidden] { display: none; }
+.dl-ask p { margin: 0 0 var(--epcg-space-4); }
+.dl-ask .btn { width: 100%; margin-bottom: var(--epcg-space-2); }
+.tcard .off { display: block; font-size: var(--epcg-size-small); color: var(--epcg-ink); font-weight: 700; margin-top: var(--epcg-space-1); }
+
+/* ---------- trails B, C and D (Phase 5): held stops, artists' small photos, the gecko count ---------- */
+.gecko-fab[hidden], .hunt-only[hidden] { display: none; }
+#kids-start { margin: var(--epcg-space-3) 0 0; }
+body.hunting.counting main { padding-bottom: 168px; } /* the floating gecko counter never covers the last line */
+.walk-photo.small-photo img { width: auto; max-width: 62%; margin: 0 auto; } /* the 2020 guide's crops are 165 x 235: never stretched */
+.walk-photo.small-photo figcaption { text-align: center; }
+.walk-start { background: var(--epcg-pale); padding: var(--epcg-space-3) var(--epcg-space-4); border-radius: var(--epcg-radius-panel); }
+.held { border-left-color: var(--epcg-petrol); }
+.counter { text-align: center; margin: var(--epcg-space-4) 0; }
+.gecko-btn { display: inline-flex; flex-direction: column; align-items: center; gap: var(--epcg-space-1); min-width: 160px; min-height: 120px; padding: var(--epcg-space-3) var(--epcg-space-5); font: inherit; font-weight: 800; font-size: 16px; letter-spacing: .5px; text-transform: uppercase; color: var(--epcg-petrol); background: var(--epcg-card); border: 3px solid var(--epcg-petrol); border-radius: var(--epcg-radius-card); cursor: pointer; }
+.gecko-btn img { width: 88px; height: auto; }
+.gecko-btn:active { transform: translateY(1px); }
+.counter .tally { margin: var(--epcg-space-3) 0 var(--epcg-space-1); font-weight: 600; }
+.counter .minus { background: none; border: 0; font: inherit; font-weight: 700; color: var(--epcg-petrol); text-decoration: underline; min-height: 44px; cursor: pointer; }
+.gecko-total { display: flex; align-items: center; justify-content: center; gap: var(--epcg-space-3); font-size: 20px; font-weight: 700; color: var(--epcg-petrol); margin: var(--epcg-space-4) 0; width: 100%; }
+.gecko-total img { width: 72px; height: auto; }
+.gecko-total b { font-size: 40px; font-weight: 900; }
+.tray .gecko-total span { width: auto; height: auto; border: 0; display: inline; font-family: var(--epcg-font); font-size: 20px; background: none; } /* not a letter box */
+/* ---------- the pit stop (4 Nov 2026). ADAPTED 5 Nov 2026: Pit stop is an item in the bottom bar (the floating pill and its
+   dodge logic went), and the sheet is the one sheet component with a Coffee and food | Toilets toggle; the list scrolls inside
+   it, no Show more. A row: a kind icon, the name, a sub-line (kind and address, or hours and access), the distance right ---------- */
+.pit-list { list-style: none; margin: 0; padding: 0; }
+.pit-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 2px 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--epcg-line-soft); }
+.pit-list li > .ic { grid-row: span 3; width: 22px; height: 22px; color: var(--epcg-petrol); margin-top: 2px; }
+.pit-list .t { grid-column: 2; font-weight: 800; color: var(--epcg-ink); line-height: 1.3; }
+.pit-list .m { grid-column: 3; grid-row: 1; font-weight: 800; color: var(--epcg-petrol); white-space: nowrap; font-size: var(--epcg-size-small); }
+.pit-list .d { grid-column: 2 / span 2; display: block; color: var(--epcg-grey); font-size: var(--epcg-size-small); font-weight: 500; line-height: 1.35; }
+.pit-list li.none { display: block; color: var(--epcg-ink); }
+.pop { animation: pop .45s ease; }
+@keyframes pop { 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+#finish-count-list { padding-left: 18px; }
+/* 4 Nov 2026, the design pass. A heading focused after a tap (for screen readers) is not a control: no ring. Every
+   control keeps its :focus-visible ring for keyboard users. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
+/* ADAPTED 4 Nov 2026 (welcome fit): the welcome's height (100dvh, 100svh, 100vh) is set with its sizing rule above; a
+   min-height here let it grow past one screen */
+body.welcoming main, body.welcoming .preview-banner, body.welcoming .draft-banner { display: none; } /* the welcome is the whole screen: nothing scrolls up under it */
+/* 4 Nov 2026 (Home carousel): the hero photograph is gone from Home; the trails take the top */
+.home-credit { font-size: var(--epcg-size-caption); letter-spacing: .4px; color: var(--epcg-grey); margin: 4px 0 0; text-align: center; }
+.tcard .ph { display: block; flex: none; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; } /* the 4:3 photo, cropped a little, so card and arrows fit under Who's walking on a 390 x 844 phone */
+.tcard .body .vers { margin-top: auto; padding-top: var(--epcg-space-2); } /* cards share the tallest one's height: the chip sits at the foot */
+#home-note:empty { display: none; }
+.tcard.soon .ph { filter: grayscale(1); opacity: .6; }
+/* 05h (Jason, 5 Nov 2026: "just grey out the walks pictures until a mode (kid/adult) is selected so its obvious that they need
+   to"). With no choice made, Home carries .nowho: a live trail's photo is greyscale and dimmed, and fades back to colour once
+   Kids or Grown-ups is chosen (instant under reduced motion, by the rule at the foot). The coming-soon cards keep their own look.
+   A tap on a grey card pulses the toggle with a Lime ring (a ring, not type); under reduced motion the ring shows, still. */
+.tcard:not(.soon) .ph { transition: filter .45s ease; }
+#screen-home.nowho .tcard:not(.soon) .ph { filter: grayscale(1) brightness(.8); }
+.who-btns.nudge-who { animation: who-pulse .9s ease 1; }
+@keyframes who-pulse { 30% { transform: scale(1.04); box-shadow: 0 0 0 6px var(--epcg-lime); } 100% { transform: scale(1); box-shadow: 0 0 0 10px transparent; } }
+@media (prefers-reduced-motion: reduce) { .who-btns.nudge-who { box-shadow: 0 0 0 5px var(--epcg-lime); } }
+.tcard .ph-blank { background: repeating-linear-gradient(135deg, var(--epcg-pale) 0 14px, #fff 14px 28px); opacity: 1; filter: none; }
+.stand { background: var(--epcg-pale); border-left: 3px solid var(--epcg-petrol); border-radius: 0 var(--epcg-radius-panel) var(--epcg-radius-panel) 0; padding: var(--epcg-space-3) var(--epcg-space-4); margin: 0 0 var(--epcg-space-4); }
+.stand p { margin: 0; color: var(--epcg-ink); line-height: 1.45; }
+.stand .k { margin-bottom: 2px; font-size: var(--epcg-size-kicker); font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--epcg-petrol); }
+.stand .lm { font-weight: 800; color: var(--epcg-petrol); }
+.stand .lf { margin-top: var(--epcg-space-1); }
+#screen-walkstop .walk-photo:not(.small-photo) { margin-left: calc(-1 * var(--epcg-space-4)); margin-right: calc(-1 * var(--epcg-space-4)); }
+#screen-walkstop .walk-photo:not(.small-photo) img { border-radius: 0; border-width: 1px 0; }
+#screen-walkstop .walk-photo:not(.small-photo) figcaption { padding: 0 var(--epcg-space-4); }
+#screen-walkstop .walk-text { max-width: 34em; }
+#screen-walkstop .walk-text p { font-size: 17px; line-height: 1.7; }
+.walk-photo.kind-photo img { width: 60%; max-width: 60%; border-radius: var(--epcg-radius-photo); }
+
+/* ======================================================================================================================
+   5 Nov 2026, THE UX REDESIGN (Jason: "Go ahead on all 10 redesign"; the review of 5 Nov, its top ten). Four patterns used
+   everywhere: a top app bar on inner screens, a persistent bottom bar of icon-and-label items, one bottom-sheet component, and
+   toasts for one-line feedback. Icons are Lucide (ISC), an inline sprite at the top of <body>, drawn in currentColor: Petrol
+   or Grey on white, white on Petrol or Ink, never a colour that fails contrast. Every icon-only control has an accessible name;
+   every bar icon has a visible label. Lime, Gold and Teal stay fills and rules.
+   ====================================================================================================================== */
+:root { --barh: 64px; --abs: 48px; }
+body.welcoming .appbar, body.welcoming .bbar { display: none; }
+/* the finish keeps its duck with the medal (the duck stays on the start, the veil and the finish) */
+.screen-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--epcg-space-3); }
+.screen-head .duck { flex: 0 0 72px; width: 72px; height: 72px; object-fit: contain; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: middle; }
+body.inner main { padding-top: var(--epcg-space-3); }
+/* the preview bands: one thin line each (review item 16), so they distort the fold less while testing */
+.preview-banner, .draft-banner { font-size: 11.5px; line-height: 1.3; padding: 3px var(--epcg-space-3); border-bottom-width: 1px; }
+
+/* ---------- the top app bar (item 9): back chevron, the screen's place centred, icons right ---------- */
+.appbar { position: sticky; top: 0; z-index: 1000; display: grid; grid-template-columns: var(--abs) minmax(0, 1fr) var(--abs); align-items: center; min-height: 52px; padding: 2px max(2px, env(safe-area-inset-right)) 2px max(2px, env(safe-area-inset-left)); background: var(--epcg-card); border-bottom: 1px solid var(--epcg-border); }
+.appbar[hidden] { display: none; }
+.ab-left, .ab-right { display: flex; align-items: center; min-width: 0; }
+.ab-right { justify-content: flex-end; }
+.ab-btn, .ib { position: relative; width: 44px; height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--epcg-petrol); background: none; border: 0; border-radius: 50%; cursor: pointer; text-decoration: none; font: inherit; }
+.ab-btn[hidden], .ib[hidden] { display: none; }
+.ab-btn:active, .ib:active { background: var(--epcg-pale); }
+.ab-btn[data-off] { color: var(--epcg-grey); }
+.ab-mid { min-width: 0; text-align: center; padding: 0 2px; }
+.ab-k { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 1.8px; line-height: 1.25; text-transform: uppercase; color: var(--epcg-petrol); }
+.ab-s { margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--epcg-grey); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tick { position: absolute; right: 3px; bottom: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--epcg-teal); color: var(--epcg-ink); display: flex; align-items: center; justify-content: center; }
+.tick .ic { width: 12px; height: 12px; stroke-width: 3; }
+.tick[hidden] { display: none; }
+
+/* ---------- the bottom bar (item 2): one nav on every trail screen, its items set per screen by app.js ---------- */
+.bbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100; display: flex; justify-content: center; align-items: stretch; gap: 2px; background: var(--epcg-card); border-top: 1px solid var(--epcg-border); box-shadow: 0 -2px 8px rgba(0,40,60,.08); padding: 4px max(6px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+.bbar[hidden], body.typing .bbar { display: none; } /* item 15: hidden while the on-screen keyboard is up */
+.bi { flex: 1 1 0; min-width: 44px; max-width: 112px; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 3px 1px; background: none; border: 0; border-top: 3px solid transparent; color: var(--epcg-grey); font: 800 10.5px/1.15 var(--epcg-font); letter-spacing: .2px; text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer; }
+.bi[hidden], .bgo[hidden] { display: none; }
+.bi span { max-width: 100%; overflow-wrap: break-word; } /* large text: a label wraps at its space to two lines, never shrinks under 10 px */
+.bi[aria-current="page"] { color: var(--epcg-petrol); border-top-color: var(--epcg-petrol); }
+.bi[aria-expanded="true"] { color: var(--epcg-petrol); }
+.bi[aria-disabled="true"] { color: var(--epcg-faint); cursor: default; }
+.bi.next { flex: 1.25 1 0; max-width: 140px; background: var(--epcg-petrol); color: #fff; border-top: 0; border-radius: var(--epcg-radius-card); margin: 2px 0; }
+/* 05i (Jason, 5 Nov 2026: "that one button location should be all they need to press"): the bar's one button carries the walker
+   from stop to walk screen to stop. "Walk to" over the next stop's name, or "I'm here", in large mixed-case type; it takes the bar's
+   spare width (the other items close up to 58 px each) and a long name ends in an ellipsis (the whole name is its accessible name).
+   White on Petrol, 8.9:1. */
+.bi.next.wide { flex: 1 1 auto; max-width: none; min-width: 0; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 4px 12px; text-transform: none; letter-spacing: 0; text-align: left; }
+.bi.next.wide > .ic { flex: none; width: 26px; height: 26px; }
+.bi.next.wide #bar-next-label { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-wrap: normal; }
+.bi.next.wide .k { font: 800 12px/1.2 var(--epcg-font); letter-spacing: .8px; text-transform: uppercase; }
+.bi.next.wide .n, .bi.next.wide .one { font: 800 17px/1.25 var(--epcg-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bbar.widenext .bi:not(.next) { flex: 0 0 58px; }
+.bi.gecko img { width: 30px; height: auto; }
+.bi.gecko span { font-size: 15px; letter-spacing: 0; color: var(--epcg-petrol); }
+.bgo { flex: 3 1 0; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: 2px 0 2px 4px; padding: 6px 14px; background: var(--epcg-petrol); color: #fff; border: 0; border-radius: var(--epcg-radius-card); font: 800 16px/1.2 var(--epcg-font); letter-spacing: 1px; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; }
+body.barred main { padding-bottom: calc(var(--barh) + var(--epcg-space-5) + env(safe-area-inset-bottom)); }
+body.fit.barred main { padding-bottom: calc(var(--barh) + var(--epcg-space-2) + env(safe-area-inset-bottom)); }
+.dl { bottom: 0; }
+body.barred .dl { bottom: calc(var(--barh) + env(safe-area-inset-bottom)); padding-bottom: var(--epcg-space-3); }
+
+/* ---------- the one bottom sheet (item 3): a native <dialog> opened with showModal() (the page behind inert, the scrim its
+   ::backdrop), a drag handle, swipe down to close (from the handle and header, or from the list only when it is at its top),
+   Escape, a labelled close icon, focus kept inside and given back to the trigger. dvh with a vh fallback; safe areas. ---------- */
+dialog.sheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 88vh; max-height: 88dvh; padding: 0; border: 0; border-radius: 16px 16px 0 0; background: var(--epcg-card); color: var(--epcg-ink); box-shadow: 0 -2px 16px rgba(0,40,60,.3); overflow: hidden; }
+dialog.sheet[open] { display: flex; flex-direction: column; animation: sheet-up .22s ease-out; }
+dialog.sheet::backdrop { background: rgba(18,48,63,.45); }
+dialog.sheet.tall[open] { height: 74vh; height: 74dvh; }
+dialog.sheet.dragging { animation: none; }
+dialog.sheet.settle { transition: transform .18s ease; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+.sheet-top { flex: none; padding: 4px var(--epcg-space-4) 0; touch-action: none; cursor: grab; }
+.sheet-grip { width: 44px; height: 5px; border-radius: 3px; background: var(--epcg-faint); margin: 4px auto 4px; }
+.sheet-head { display: flex; align-items: center; gap: 6px; min-height: 48px; border-bottom: 3px solid var(--epcg-lime); margin-bottom: var(--epcg-space-2); }
+.sheet-head > .ic { color: var(--epcg-petrol); }
+.sheet-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 19px; }
+.sheet-head h2:focus { outline: none; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--epcg-space-4) calc(var(--epcg-space-5) + env(safe-area-inset-bottom)); }
+.sheet-body h3 { margin: var(--epcg-space-3) 0 var(--epcg-space-2); }
+.sheet-body > p { color: var(--epcg-ink); }
+.sheet .btn + .btn { margin-top: var(--epcg-space-2); }
+/* a segmented toggle (the pit stop's Coffee and food | Toilets) */
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--epcg-petrol); border-radius: var(--epcg-radius-pill); overflow: hidden; margin: var(--epcg-space-2) 0 var(--epcg-space-1); }
+.seg button { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; font: 800 12.5px/1.2 var(--epcg-font); letter-spacing: .5px; text-transform: uppercase; color: var(--epcg-petrol); background: var(--epcg-card); border: 0; cursor: pointer; }
+.seg button + button { border-left: 2px solid var(--epcg-petrol); }
+.seg button[aria-pressed="true"] { background: var(--epcg-petrol); color: #fff; }
+.seg .ic { width: 20px; height: 20px; }
+
+/* ---------- toasts (item 10): one line above the bar, two seconds, an action where there is one ---------- */
+#toasts { position: fixed; left: 0; right: 0; bottom: calc(var(--epcg-space-4) + env(safe-area-inset-bottom)); z-index: 1500; display: flex; justify-content: center; pointer-events: none; padding: 0 12px; }
+body.barred #toasts { bottom: calc(var(--barh) + var(--epcg-space-3) + env(safe-area-inset-bottom)); }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 520px; min-height: 48px; padding: 6px 8px 6px 14px; background: var(--epcg-ink); color: #fff; border-radius: 10px; font-weight: 700; font-size: 15px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,30,45,.35); animation: toast-in .18s ease-out; }
+/* 05i: a toast lets a tap through to what lies under it, except on its own button (Undo). The star toast sat on a solved kids'
+   stop's bonus row, and trail G's "Stops now run 16 to 1" toast (8 s) on its last stop's rows: a tap there did nothing */
+.toast { pointer-events: none; }
+.toast button { pointer-events: auto; }
+.toast .star { width: 24px; height: 24px; background: var(--epcg-gold); }
+.toast > .ic { color: #fff; }
+.toast button { flex: none; min-height: 44px; min-width: 44px; padding: 0 12px; background: none; border: 2px solid #fff; border-radius: 6px; color: #fff; font: 800 13px var(--epcg-font); letter-spacing: .6px; text-transform: uppercase; cursor: pointer; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+/* the swipe coach mark (item 5), once ever; and the hint at the screen's side while a swipe is under way */
+.coach { pointer-events: none; position: fixed; left: 50%; bottom: calc(var(--barh) + var(--epcg-space-3) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1450; display: flex; align-items: center; gap: 10px; padding: 10px 18px; background: var(--epcg-petrol); color: #fff; border-radius: var(--epcg-radius-pill); font-weight: 800; font-size: 15px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,30,45,.35); }
+.coach[hidden] { display: none; }
+.coach .ic { animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(-8px); } }
+.swipe-hint { position: fixed; top: 45%; z-index: 1200; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; color: var(--epcg-petrol); font: 800 11px var(--epcg-font); letter-spacing: .5px; text-transform: uppercase; }
+.swipe-hint[hidden] { display: none; }
+.swipe-hint .disc { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--epcg-card); border: 2px solid var(--epcg-petrol); box-shadow: 0 2px 8px rgba(0,40,60,.3); }
+.swipe-hint.go .disc { background: var(--epcg-petrol); color: #fff; }
+.swipe-hint b { background: var(--epcg-card); padding: 1px 6px; border-radius: 4px; }
+.swipe-hint.r { right: 8px; } .swipe-hint.l { left: 8px; }
+.screen.in-l { animation: in-l .22s ease-out; } .screen.in-r { animation: in-r .22s ease-out; }
+@keyframes in-l { from { transform: translateX(40px); opacity: .3; } } @keyframes in-r { from { transform: translateX(-40px); opacity: .3; } }
+
+/* ---------- rows that open sheets, and icon-and-number figures ---------- */
+.rows { margin: var(--epcg-space-2) 0; }
+.row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 22px; gap: 1px 10px; align-items: center; width: 100%; min-height: 56px; padding: 8px 0; margin: 0; background: none; border: 0; border-top: 1px solid var(--epcg-line-soft); font: inherit; text-align: left; color: var(--epcg-ink); text-decoration: none; cursor: pointer; }
+.rows > .row:last-child, .row.solo { border-bottom: 1px solid var(--epcg-line-soft); }
+.row > .ic:first-child { grid-column: 1; grid-row: 1 / span 2; color: var(--epcg-petrol); }
+.row .t { grid-column: 2; font-weight: 700; line-height: 1.3; color: var(--epcg-ink); }
+.row .d { grid-column: 2; font-size: var(--epcg-size-small); font-weight: 500; line-height: 1.35; color: var(--epcg-grey); }
+.row > .chev { grid-column: 3; grid-row: 1 / span 2; width: 20px; height: 20px; color: var(--epcg-petrol); }
+.ifigs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: var(--epcg-space-1) 0; font-size: 14px; font-weight: 700; color: var(--epcg-ink); }
+.ifigs > span { display: inline-flex; align-items: center; gap: 5px; }
+.ifigs .ic { width: 18px; height: 18px; color: var(--epcg-petrol); }
+.ifigs .star { width: 18px; height: 18px; }
+.note-line { display: flex; gap: 8px; align-items: flex-start; font-size: var(--epcg-size-small); font-weight: 700; line-height: 1.4; color: var(--epcg-note-ink); background: var(--epcg-note-bg); border-radius: var(--epcg-radius-panel); padding: 6px 10px; margin: 0 0 var(--epcg-space-2); }
+.note-line .ic { width: 18px; height: 18px; margin-top: 1px; }
+
+/* ---------- Home (item 4) ---------- */
+.home-head { display: flex; align-items: center; gap: 8px; }
+.home-head > img { height: 34px; width: auto; flex: none; }
+#screen-home .home-head h1 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: clamp(26px, 7.4vw, 34px); line-height: .95; }
+.home-head .ab-btn { margin-left: -4px; }
+.landing .event-line { margin: var(--epcg-space-2) 0 0; font-size: 11px; letter-spacing: 1.6px; }
+.tcard { position: relative; }
+.tcard .ph { aspect-ratio: 16 / 7; }
+.tcard .body { gap: 4px; padding: 10px 12px 12px; }
+.tcard .t { font-size: 17px; margin: 0; }
+.tcard .cover { display: block; padding: 12px 0; margin: -12px 0; color: inherit; text-decoration: none; } /* its own box is 44 px, the layout unchanged */
+.tcard .cover::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+.tcard .cover:focus-visible { outline: none; }
+.tcard .cover:focus-visible::after { outline: 3px solid var(--epcg-blue); outline-offset: -5px; border-radius: var(--epcg-radius-card); }
+.tcard .ifigs { font-size: 13.5px; margin: 0; gap: 2px 12px; }
+.tcard .start-at { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--epcg-grey); }
+.tcard .start-at .ic { width: 17px; height: 17px; color: var(--epcg-petrol); margin-top: 1px; }
+.tcard .go { position: relative; z-index: 1; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 6px 12px; background: var(--epcg-petrol); color: #fff; border-radius: var(--epcg-radius-card); font-weight: 800; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
+.tcard .go .ic { width: 20px; height: 20px; }
+/* 10 Nov 2026 (Jason: "should grey out the button for graveyard tour if kids are selected"): a grown-ups-only trail's Start under
+   Kids, disabled, the same size so the card keeps its height. Grey on the soft line colour: Grey is one of the three colours
+   that may carry type on white */
+.tcard .go.off { background: var(--epcg-line-soft); color: var(--epcg-grey); border: 0; cursor: not-allowed; font: inherit; font-weight: 800; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; width: 100%; }
+.tcard .band .cst { display: flex; gap: 3px; }
+.tcard .band .star { width: 16px; height: 16px; }
+.save-sheet-box .btn { font-size: 15px; }
+
+/* ---------- the kids' stop (item 1): title, place, the question and its answers first; the strip, then the grown-ups' row ---------- */
+#screen-stop:not([hidden]) { display: flex; flex-direction: column; }
+#stop-title { order: 1; font-size: clamp(22px, 6.6vw, 28px); margin: 0 0 2px; }
+#screen-stop .stop-meta { order: 2; display: flex; align-items: center; gap: 6px; margin: 0 0 var(--epcg-space-1); font-size: var(--epcg-size-small); font-weight: 600; color: var(--epcg-grey); line-height: 1.35; }
+.stop-meta > .ic { width: 18px; height: 18px; color: var(--epcg-petrol); }
+.stop-meta #stop-place { flex: 1 1 auto; min-width: 0; }
+.stop-meta .stars .star { width: 20px; height: 20px; }
+.stop-meta #stop-stars { flex: none; }
+.stop-meta .stars { flex-wrap: nowrap; }
+.hints p { scroll-margin-bottom: calc(var(--barh) + var(--epcg-space-4)); }
+#stop-warn { order: 3; }
+#stop-body { order: 5; }
+#stop-image { order: 6; }
+#stop-adult { order: 7; }
+#screen-stop.solved #stop-image { order: 4; }
+#screen-stop .task { font-size: 19px; line-height: 1.35; margin: var(--epcg-space-2) 0 var(--epcg-space-3); }
+#screen-stop .choices button { min-height: 52px; }
+.hints:empty { display: none; }
+.hints { margin-top: var(--epcg-space-3); }
+.hints p { background: var(--epcg-pale); border-radius: var(--epcg-radius-panel); padding: 8px 12px; color: var(--epcg-ink); }
+.success .duck-cheer { float: right; width: 72px; height: auto; margin: -6px -6px 0 8px; }
+.success h3 { margin-top: 0; }
+#stop-adult .row, #stop-body .row { margin-top: var(--epcg-space-2); }
+
+/* ---------- the walk stop: photo first (a 16:9 crop), the title, one Stand here line, the story ---------- */
+#screen-walkstop .walk-photo:not(.small-photo) { margin-top: calc(-1 * var(--epcg-space-3)); }
+#screen-walkstop .walk-photo:not(.small-photo):not(.kind-photo) img { aspect-ratio: 16 / 9; object-fit: cover; max-height: 260px; }
+#walkstop-title { margin: var(--epcg-space-2) 0 2px; font-size: clamp(22px, 6.6vw, 28px); }
+#walkstop-place { margin: 0 0 var(--epcg-space-2); }
+.stand { display: grid; grid-template-columns: 24px 1fr; gap: 0 10px; align-items: start; padding: 10px 12px; margin: 0 0 var(--epcg-space-3); }
+.stand > .ic { color: var(--epcg-petrol); margin-top: 1px; }
+.stand p { grid-column: 2; }
+.draft-line { font-size: 12px; font-weight: 700; color: var(--epcg-note-ink); background: var(--epcg-note-bg); border-radius: var(--epcg-radius-panel); padding: 4px 10px; margin: 0 0 var(--epcg-space-2); }
+.handoff .row { min-height: 52px; }
+
+/* ---------- the walk overview (item 6): the map as hero with its figures as a chip, two rows, the stops ---------- */
+.hero { position: relative; margin: calc(-1 * var(--epcg-space-3)) calc(-1 * var(--epcg-space-4)) var(--epcg-space-2); }
+.hero #walk-map, .hero #kids-map { isolation: isolate; position: relative; z-index: 0; margin: 0; border: 0; border-bottom: 1px solid var(--epcg-border); background: var(--epcg-pale); height: 34vh; min-height: 200px; max-height: 330px; }
+.hero #kids-map > .map-canvas { width: 100%; height: 100%; }
+/* turn by turn (5 Nov 2026, Jason: "a map navigation style touch, left/right turns, clear lines for each"): the leg's own small map,
+   then one row per step: the turn icon in a Petrol disc, the step's words, its distance right; a crossing row in the note colours */
+#leg-map { isolation: isolate; position: relative; z-index: 0; height: 170px; margin: 0 0 var(--epcg-space-2); background: var(--epcg-pale); border: 1px solid var(--epcg-border); border-radius: var(--epcg-radius-panel); overflow: hidden; }
+#leg-map > .map-canvas, #leg-map > svg { display: block; width: 100%; height: 100%; }
+.steps { list-style: none; margin: 0 0 var(--epcg-space-2); padding: 0; }
+.steps li { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--epcg-line-soft); color: var(--epcg-ink); font-weight: 600; line-height: 1.35; }
+.steps li > .ic { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--epcg-petrol); color: #fff; }
+.steps li[data-a="cross"] > .ic { background: var(--epcg-note-bg); color: var(--epcg-note-ink); }
+.steps li[data-a="arrive"] > .ic { background: var(--epcg-teal); color: var(--epcg-ink); }
+.steps .m { font-weight: 800; color: var(--epcg-petrol); white-space: nowrap; font-size: var(--epcg-size-small); }
+.leg-from { width: 14px; height: 14px; border-radius: 50%; background: var(--epcg-card); border: 4px solid var(--epcg-ink); }
+/* 05i: the walk screen between two stops. The leg's map (its own box, so a directions sheet's #leg-map never clashes), the steps,
+   Open in Maps. The grown-ups' screen scrolls if it must; the kids' one fits one screen (body.kfit, below). */
+#legscr-map { isolation: isolate; position: relative; z-index: 0; height: 230px; margin: 0 0 var(--epcg-space-2); background: var(--epcg-pale); border: 1px solid var(--epcg-border); border-radius: var(--epcg-radius-panel); overflow: hidden; }
+#legscr-map > .map-canvas, #legscr-map > svg { display: block; width: 100%; height: 100%; }
+#leg-title { margin-bottom: var(--epcg-space-2); }
+#screen-leg .leg-dir { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; width: 100%; margin: 0 0 var(--epcg-space-2); padding: 0; background: none; border: 0; font: 600 16px/1.4 var(--epcg-font); color: var(--epcg-ink); text-align: left; cursor: pointer; }
+#screen-leg .maps-btn { width: 100%; margin: 0 0 var(--epcg-space-2); }
+.steps li[hidden] { display: none; }
+.steps li.more:not([hidden]) { display: block; padding: 0; } /* 05j: :not([hidden]), or this rule beat li[hidden] and drew "+0" on every kids' walk screen */
+.steps li.more button { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 2px 0; background: none; border: 0; font: inherit; color: var(--epcg-petrol); font-weight: 800; text-align: left; cursor: pointer; }
+.steps li.more button > .ic:first-child { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--epcg-pale); color: var(--epcg-petrol); }
+body.kfit #screen-leg #leg-title { margin: 0 0 var(--epcg-space-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.kfit #screen-leg #leg-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.kfit #screen-leg #leg-body > * { flex: none; }
+body.kfit #screen-leg #legscr-map { flex: 1 1 0; min-height: 96px; height: auto; margin-bottom: var(--epcg-space-1); }
+body.kfit #screen-leg .steps { margin-bottom: var(--epcg-space-1); }
+body.kfit #screen-leg .steps li { min-height: 44px; padding: 2px 0; }
+body.kfit #screen-leg .steps li .t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+body.kfit #screen-leg .maps-btn { margin-bottom: var(--epcg-space-1); }
+body.kfit #screen-leg .cite { margin: 0; }
+/* the trail's landing page (5 Nov 2026): its name, its description, the figures as chips (Ink on Pale, Petrol icons) */
+.lp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--epcg-space-3); }
+.lp-head h2 { margin: var(--epcg-space-1) 0 var(--epcg-space-1); font-size: clamp(22px, 6.6vw, 28px); }
+.lp-head .duck { flex: 0 0 56px; width: 56px; height: 56px; object-fit: contain; }
+.blurb { font-size: 16px; line-height: 1.55; color: var(--epcg-ink); margin: 0 0 var(--epcg-space-3); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--epcg-space-2); padding: 0; list-style: none; }
+.chips > li { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 3px 10px; background: var(--epcg-pale); color: var(--epcg-ink); border-radius: var(--epcg-radius-pill); font-size: 13.5px; font-weight: 700; }
+.chips .ic { width: 17px; height: 17px; color: var(--epcg-petrol); }
+.chips .star { width: 16px; height: 16px; }
+.chips .done { background: var(--epcg-teal); }
+.chips .done .ic { color: var(--epcg-ink); }
+.chip { position: absolute; z-index: 2; left: 10px; bottom: 10px; margin: 0; padding: 4px 12px; background: var(--epcg-card); color: var(--epcg-petrol); font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; border-radius: var(--epcg-radius-pill); box-shadow: 0 1px 4px rgba(0,40,60,.35); }
+
+/* ---------- the kids' start (item 7): one screen at 360 x 640, Start pinned in the bar ---------- */
+#screen-kids .display { font-size: clamp(34px, 10.5vw, 52px); margin: var(--epcg-space-1) 0 0; }
+.kids-lead { margin: var(--epcg-space-1) 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--epcg-petrol); }
+#screen-kids .rows { margin: var(--epcg-space-2) 0 0; }
+#screen-kids .duck-hero { margin: var(--epcg-space-2) 0 0; max-height: 30vh; }
+
+/* ---------- About (item 8): one screen, a closed accordion per trail ---------- */
+.about-trails details { border-top: 1px solid var(--epcg-line-soft); }
+.about-trails details:last-child { border-bottom: 1px solid var(--epcg-line-soft); }
+.about-trails summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; font-weight: 800; color: var(--epcg-petrol); cursor: pointer; }
+.about-trails summary::-webkit-details-marker { display: none; }
+.about-trails summary .ic { width: 20px; height: 20px; transition: transform .2s; }
+.about-trails details[open] summary .ic { transform: rotate(180deg); }
+.about-trails h3 { font-size: 14px; margin: var(--epcg-space-2) 0 0; }
+#screen-about h2 { font-size: 22px; }
+#screen-about h3 { font-size: 14px; margin: var(--epcg-space-3) 0 var(--epcg-space-1); }
+#screen-about p { margin-bottom: var(--epcg-space-2); font-size: 14px; line-height: 1.45; }
+#screen-about .about-trails summary { min-height: 44px; font-size: 14px; }
+.credits summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 800; color: var(--epcg-petrol); cursor: pointer; border-top: 1px solid var(--epcg-line-soft); }
+.credits summary::-webkit-details-marker { display: none; }
+.credits summary .ic { width: 20px; height: 20px; transition: transform .2s; }
+.credits[open] summary .ic { transform: rotate(180deg); }
+.credits h3 { margin-top: var(--epcg-space-2); }
+.link-rows { list-style: none; margin: var(--epcg-space-3) 0 0; padding: 0; }
+.link-rows li { border-top: 1px solid var(--epcg-line-soft); }
+.link-rows a, .link-rows button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0; background: none; border: 0; font: inherit; font-weight: 700; color: var(--epcg-petrol); text-decoration: none; cursor: pointer; text-align: left; }
+.link-rows .ic { width: 20px; height: 20px; }
+.licence { font-size: var(--epcg-size-caption); color: var(--epcg-ink); white-space: pre-wrap; }
+
+/* ---------- fix round, 5 Nov 2026: every kids' screen fits one static screen (Jason: "i think as a design we should avoid the need
+   to scroll at all for the kids section, make all the elements scale to a static screen"). fitKids() in app.js sets body.kfit on the
+   kids' screens and data-kfit 0 to 3, the first level at which the screen fits. The page is the viewport's height; the screen fills
+   what the top and bottom bars leave; one element per screen takes the slack (the map, the photo, the strip). Text never goes under
+   16 px for the question or the story, 13 px for labels; tap targets stay 44 px or more. ---------- */
+body.kfit { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+body.kfit > main { flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+  padding: var(--epcg-space-2) var(--epcg-space-4) calc(var(--barh) + 12px + env(safe-area-inset-bottom)); }
+/* Start again is the More menu's on a kids' screen (the top bar's ellipsis); the test panel (?test=1) floats, so it never adds height */
+body.kfit #tray-reset, body.kfit #finish-reset, body.kfit #screen-tray .restore-box { display: none; }
+body.kfit #test-panel { position: fixed; z-index: 1300; top: 96px; right: 4px; width: 150px; margin: 0; padding: 6px; opacity: .92; }
+body.kfit #test-panel pre, body.kfit #test-panel .small { display: none; }
+/* "Written directions" (fix round): a closed row under the steps, the text icon, the label, a chevron that turns */
+.written { border-top: 1px solid var(--epcg-line-soft); border-bottom: 1px solid var(--epcg-line-soft); margin: var(--epcg-space-2) 0 0; }
+.written > summary { list-style: none; display: grid; grid-template-columns: 26px minmax(0, 1fr) 22px; gap: 10px; align-items: center; min-height: 48px; cursor: pointer; color: var(--epcg-petrol); font-weight: 800; }
+.written > summary::-webkit-details-marker { display: none; }
+.written > summary .ic { width: 22px; height: 22px; }
+.written > summary .chev { width: 20px; height: 20px; transition: transform .2s; }
+.written[open] > summary .chev { transform: rotate(180deg); }
+.written .walk-dir { margin: 0 0 var(--epcg-space-3); }
+/* the toilets' features as icons (fix round): the hours with their clock, then one Petrol icon per feature, each named */
+.pit-list .feats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pit-list .feats .hrs { display: inline-flex; align-items: center; gap: 4px; }
+.pit-list .feats .hrs .ic { width: 16px; height: 16px; color: var(--epcg-grey); }
+.pit-list .feat { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--epcg-pale); color: var(--epcg-petrol); }
+.pit-list .feat .ic { width: 18px; height: 18px; }
+.hints .hint-ic { width: 17px; height: 17px; color: var(--epcg-petrol); vertical-align: -3px; margin-right: 2px; }
+.hints .hint-ic + .hint-ic { margin-left: -6px; }
+.choices.short { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+.choices.short button { text-align: center; padding: 0 6px; }
+/* the bonus question in its sheet: no panel inside the sheet, and on a short screen only the latest hint */
+#gen-sheet .panel.bonus { background: none; border: 0; padding: 0; margin: 0; }
+#gen-sheet .panel.bonus .task { margin: var(--epcg-space-2) 0; }
+#gen-sheet .bonus-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--epcg-space-2); }
+#gen-sheet .bonus-hint[aria-disabled="true"] { opacity: .5; }
+@media (max-height: 700px) { #gen-sheet .hints p:not(:last-child) { display: none; } #gen-sheet .choices { gap: 6px; } #gen-sheet .choices button { min-height: 46px; } #gen-sheet .panel.bonus .task { font-size: 17px; } }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) #kids-body > .hero { min-height: 64px; }
+body.kfit[data-kfit="3"] #screen-stop:not(.solved) #stop-image { display: none; }
+body.kfit[data-kfit="3"] #screen-stop.solved #stop-image { min-height: 40px; }
+body.kfit[data-kfit="3"] #stop-title { margin-bottom: 0; }
+body.kfit[data-kfit="3"] .row-pair { margin-top: 2px; }
+body.kfit[data-kfit="3"] #screen-stop .task { font-size: 16px; margin: 2px 0 var(--epcg-space-1); }
+/* two rows side by side (To the next stop | For the grown-ups): icon and the short label, no second line, no chevron */
+.row-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: var(--epcg-space-1) 0 0; }
+.row-pair > .row { grid-template-columns: 26px minmax(0, 1fr); min-height: 48px; padding: 4px 10px; border: 1px solid var(--epcg-line-soft); border-radius: var(--epcg-radius-card); margin: 0; }
+.row-pair > .row .d, .row-pair > .row .chev { display: none; }
+.row-pair > .row .t { font-size: 14px; line-height: 1.2; }
+.row-pair > .row > .ic:first-child { width: 22px; height: 22px; color: var(--epcg-petrol); }
+body.kfit .rows { margin: 4px 0; }
+.finish-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; text-decoration: none; }
+.finish-btn .ic { width: 20px; height: 20px; }
+.tally .minus, .minus-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 56px; min-height: 44px; padding: 0 10px; text-decoration: none; border: 2px solid var(--epcg-petrol); border-radius: var(--epcg-radius-pill); background: var(--epcg-card); color: var(--epcg-petrol); font: 800 16px/1 var(--epcg-font); }
+.tally .minus .ic, .minus-btn .ic { width: 18px; height: 18px; }
+body.kfit #screen-tray #tray-note, body.kfit #screen-tray #tray-finish { margin-top: var(--epcg-space-1); }
+body.kfit #screen-finish .screen-head .kicker { margin: 0; }
+body.kfit > main > .screen:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+body.kfit > main > .screen > * { flex: none; }
+/* clamps: a few lines, the whole text one tap away in a sheet */
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; width: 100%; padding: 0; margin: 0; background: none; border: 0; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+.clamp:focus-visible { outline: 3px solid var(--epcg-blue); outline-offset: 2px; }
+button.blurb.clamp { font-size: 16px; line-height: 1.5; color: var(--epcg-ink); margin: 0 0 var(--epcg-space-2); min-height: 44px; }
+.story.clamp { font-size: 16px; line-height: 1.45; color: var(--epcg-ink); margin: 4px 0 0; min-height: 44px; }
+.story-full { font-size: 17px; line-height: 1.5; }
+/* the landing page: the map takes what is left */
+body.kfit #kids-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.kfit #kids-body > * { flex: none; }
+body.kfit #kids-body > .hero { flex: 1 1 0; min-height: 90px; display: flex; flex-direction: column; margin-top: calc(-1 * var(--epcg-space-2)); }
+body.kfit #kids-body > .hero #kids-map { flex: 1 1 auto; height: auto; min-height: 0; max-height: none; }
+body.kfit #kids-body .rows { margin: var(--epcg-space-1) 0 0; }
+body.kfit #kids-body .chips { margin-bottom: var(--epcg-space-1); }
+/* a kids' stop: the strip (unsolved) gives way first; the opened photo (solved) takes what is left */
+body.kfit #screen-stop #stop-image { flex: 0 1 136px; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+body.kfit #screen-stop:not(.solved) .veil { flex: 1 1 auto; min-height: 0; max-height: 120px; margin: var(--epcg-space-2) 0; display: flex; flex-direction: column; }
+body.kfit #screen-stop:not(.solved) .veil .hold { flex: 1 1 auto; height: auto; min-height: 0; }
+body.kfit #screen-stop:not(.solved) .veil.opening .hold { flex: none; height: var(--open-h, 260px); }
+body.kfit #screen-stop.solved #stop-image { flex: 1 1 0; min-height: 60px; display: flex; flex-direction: column; }
+body.kfit #screen-stop.solved .veil, body.kfit #screen-stop.solved .walk-photo { flex: 1 1 auto; min-height: 0; max-height: none; height: auto; margin: var(--epcg-space-1) 0; position: relative; display: flex; flex-direction: column; }
+body.kfit #screen-stop.solved .veil.open .hold { flex: 1 1 auto; height: auto; position: relative; }
+body.kfit #screen-stop.solved .veil.open img.photo, body.kfit #screen-stop.solved .veil.open .frame,
+body.kfit #screen-stop.solved .walk-photo img, body.kfit #screen-stop.solved .walk-photo .frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--epcg-radius-photo); }
+body.kfit #screen-stop.solved .veil.open img.photo.kind, body.kfit #screen-stop.solved .walk-photo.small-photo img { object-fit: contain; max-width: none; }
+body.kfit #screen-stop.solved .walk-photo { overflow: hidden; }
+/* the photo credit rides on the photo's foot: white on Ink */
+body.kfit #screen-stop.solved figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; margin: 0; padding: 2px 8px; background: rgba(18, 48, 63, .78); color: #fff; font-size: 11px; line-height: 1.3; letter-spacing: .2px; border-radius: 0 0 var(--epcg-radius-photo) var(--epcg-radius-photo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.kfit #screen-stop .task { margin: var(--epcg-space-1) 0 var(--epcg-space-2); }
+body.kfit #screen-stop .panel { margin: var(--epcg-space-1) 0; padding: var(--epcg-space-2) var(--epcg-space-3); }
+body.kfit #screen-stop .success h3 { margin: 0; font-size: 18px; }
+body.kfit #screen-stop .success .duck-cheer { width: 52px; margin: -4px -4px 0 6px; }
+body.kfit #screen-stop .star-won { margin: 2px 0 0; }
+body.kfit #stop-adult .row, body.kfit #stop-body .row { margin-top: 0; }
+body.kfit #screen-stop .row, body.kfit #kids-body .row { min-height: 48px; padding: 4px 0; }
+body.kfit #screen-stop .counter { margin: var(--epcg-space-1) 0; }
+body.kfit .gecko-btn { min-height: 88px; padding: var(--epcg-space-2) var(--epcg-space-4); }
+body.kfit .gecko-btn img { width: 64px; }
+body.kfit .counter .tally { margin: var(--epcg-space-1) 0 0; }
+/* the map tab: the map takes what is left */
+body.kfit #screen-map #map { flex: 1 1 0; min-height: 120px; height: auto; margin: 0 0 var(--epcg-space-2); }
+body.kfit #screen-map .nudge:empty { display: none; }
+/* the stops and stars as tiles: numbered, the tick when solved, the stars under the number */
+.tiles { list-style: none; margin: var(--epcg-space-2) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px; }
+.tiles > li { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; background: var(--epcg-pale); border-radius: var(--epcg-radius-card); color: var(--epcg-ink); font-weight: 800; }
+.tiles > li.done { background: var(--epcg-teal); }
+.list.tiles > li { background: none; }
+.list.tiles li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 52px; padding: 4px 0; border: 0; border-radius: var(--epcg-radius-card); background: var(--epcg-pale); color: var(--epcg-ink); text-decoration: none; }
+.list.tiles li.done a { background: var(--epcg-teal); }
+.list.tiles .num, .tiles .num { flex: none; width: auto; height: auto; background: none; font-size: 18px; font-weight: 900; color: var(--epcg-petrol); line-height: 1.1; }
+.list.tiles .done .num, .tiles .done .num { background: none; color: var(--epcg-ink); }
+.tiles .st { display: flex; gap: 1px; min-height: 12px; font-size: 12px; font-weight: 800; line-height: 1; }
+.tiles .st .star, .tiles .stars .star { width: 12px; height: 12px; }
+.tiles .stars { display: flex; gap: 1px; margin: 0; }
+.tiles .st.g:not(:empty)::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 2px; background: url(assets/gecko.webp) center / contain no-repeat; }
+.stars-total { margin: var(--epcg-space-2) 0; }
+body.kfit #screen-finish .screen-head .duck { flex-basis: 64px; width: 64px; height: 64px; }
+body.kfit #screen-finish #finish-reset, body.kfit #screen-tray .restore-box { margin-top: var(--epcg-space-2); }
+body.kfit #screen-finish .gecko-total, body.kfit #screen-tray .gecko-total { margin: var(--epcg-space-1) 0; }
+body.kfit #screen-finish .gecko-total img { width: 52px; }
+body.kfit[data-kfit="3"] #finish-count-note { -webkit-line-clamp: 2; }
+body.kfit #finish-count-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+/* level 1: less spacing */
+body.kfit[data-kfit="1"] > main, body.kfit[data-kfit="2"] > main, body.kfit[data-kfit="3"] > main { padding-top: var(--epcg-space-1); }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) .tiles { margin: var(--epcg-space-1) 0; gap: 4px; }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) .stars-total { margin: var(--epcg-space-1) 0; }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) #screen-stop .choices { gap: 6px; }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) #screen-stop .choices button { min-height: 46px; }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) .hints { margin-top: var(--epcg-space-1); }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) .hints p { padding: 4px 10px; margin-bottom: 4px; }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) .lp-head .duck { display: none; }
+body.kfit:is([data-kfit="1"], [data-kfit="2"], [data-kfit="3"]) .row .d { display: none; }
+/* level 2: smaller headings and question, two-line clamps, the earlier hint folds behind the later */
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) #stop-title, body.kfit:is([data-kfit="2"], [data-kfit="3"]) .lp-head h2 { font-size: 20px; line-height: 1.15; }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) #screen-stop .task { font-size: 17px; line-height: 1.3; }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) .clamp { -webkit-line-clamp: 2; }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) .hints p:not(:last-child) { display: none; }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) #screen-stop .row, body.kfit:is([data-kfit="2"], [data-kfit="3"]) #kids-body .row { min-height: 44px; padding: 2px 0; }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) #screen-stop .choices button { min-height: 44px; font-size: 16px; }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) .gecko-btn { min-height: 64px; flex-direction: row; }
+body.kfit:is([data-kfit="2"], [data-kfit="3"]) .gecko-btn img { width: 44px; }
+/* level 3: the decorative ducks go; the strip may close right up */
+body.kfit[data-kfit="3"] .success .duck-cheer, body.kfit[data-kfit="3"] #screen-finish .screen-head .duck, body.kfit[data-kfit="3"] .veil img.duck-veil { display: none; }
+body.kfit[data-kfit="3"] #stop-title, body.kfit[data-kfit="3"] .lp-head h2 { font-size: 18px; }
+body.kfit[data-kfit="3"] #screen-stop .panel { padding: 4px var(--epcg-space-3); }
+body.kfit[data-kfit="3"] .clamp { -webkit-line-clamp: 2; font-size: 16px; line-height: 1.35; }
+
+/* ---------- 05f, Home on one static screen, every card one height (Jason, 5 Nov 2026: "small gripe but can you make the carousel
+   cards just scale to the full screen height, rather than adjusting with text in it - kids and grown ups show different heights").
+   fitKids() in app.js sets body.hfit on Home. The page is the viewport's height (100dvh, 100vh before it); the carousel takes all
+   that is left under Kids | Grown-ups, down to the dots and arrows; every slide fills the track, so every card is that one height,
+   for Kids, Grown-ups and no choice alike, live or coming soon. Inside a card the photo takes the flexible share and the words sit
+   in fixed rows (--cbody): the name one line (an ellipsis if it needs one; the link's name stays whole), the figures one line, the
+   time note or the offline note one line, the start line two, Start at the foot. So no card's words change its height or its
+   photo's. The arrows ride at the middle of the photo, wherever that is. ---------- */
+.car { --cband: 46px; --cbody: 184px; } /* on the carousel, so the arrows read them too */
+.tcard .band { flex: none; height: var(--cband); min-height: 0; }
+.tcard .body { flex: none; height: var(--cbody); overflow: hidden; }
+.tcard .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.tcard .ifigs { flex: none; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; min-width: 0; gap: 2px 8px; }
+.tcard .ifigs > span { flex: none; gap: 4px; }
+.tcard .body > .d, .tcard .body > .off { flex: none; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcard .body:has(.off) > .tn { display: none; } /* offline, the "not on this phone" note takes the time note's row */
+.tcard .start-at { flex: none; height: calc(2em * 1.35); overflow: hidden; }
+.tcard .start-at .sa { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }
+.tcard .go { flex: none; }
+body.hfit:not(.welcoming) { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; } /* not under the welcome: there main stays hidden */
+body.hfit:not(.welcoming) > main { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; overflow: hidden; padding-top: var(--epcg-space-3); padding-bottom: 0; }
+body.hfit #screen-home { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.hfit #screen-home > * { flex: none; }
+body.hfit #screen-home > #trails-car { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: var(--epcg-space-2); margin-bottom: 0; }
+body.hfit .car-track { flex: 1 1 auto; min-height: 0; align-items: stretch; }
+body.hfit .car-ctrl { flex: none; }
+body.hfit .tcard .ph { flex: 1 1 0; min-height: 0; height: auto; aspect-ratio: auto; }
+body.hfit .car-arrow { top: calc((100% - 62px - var(--cband) - var(--cbody)) / 2 - 16px); } /* the photo's middle: 62 = the dots' row, the track's padding and the card's borders */
+body.hfit #who-box { margin-bottom: 0; }
+body.hfit #test-panel { position: fixed; z-index: 1300; top: 96px; right: 4px; width: 150px; margin: 0; padding: 6px; opacity: .92; }
+body.hfit #test-panel pre, body.hfit #test-panel .small { display: none; }
+
+@media (max-height: 620px) { .fitscreen .display { font-size: 38px; } .fitscreen .home-lead { font-size: 14px; } #screen-kids .display { font-size: 32px; } }
+@media (max-width: 340px) { .duck-hero { display: none; } .home-safety { margin-bottom: var(--epcg-space-3); } } /* 320 px phones: the safety line takes the duck's room, so the kids' start still fits one screen */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* the duck intro: a first open paints plain Petrol until the app has decided (boot.js sets first-open, app.js lifts it) */
+html.first-open, html.first-open body { background: var(--epcg-petrol); }
+html.first-open body > :not(#welcome):not(#fatal) { visibility: hidden; }
+
+/* ---- walk mode (22 Nov 2026, borrowed from the City's Perth Trails app) ----------------------------------------------------
+   The walk stop: the walk's map at the top, held under the top bar (sticky) while the stop scrolls up over it as a sheet with a
+   handle; the sheet is at least a screen tall, so it can cover the map completely for reading. No map (no WebGL, no signal the
+   first time): the box is hidden and the stop reads as before. */
+:root { --appbarh: 53px; }
+#walkstop-map { position: sticky; top: var(--appbarh); z-index: 0; isolation: isolate; height: 36vh; min-height: 190px; max-height: 330px;
+  margin: calc(-1 * var(--epcg-space-3)) calc(-1 * var(--epcg-space-4)) 0; background: var(--epcg-pale); border-bottom: 1px solid var(--epcg-border); }
+#walkstop-map > .map-canvas { width: 100%; height: 100%; }
+/* d: a little shorter, and shorter again on small phones, so the stop's name and Stand here show when it opens */
+#walkstop-map { height: 33vh; max-height: 300px; }
+@media (max-height: 700px) { #walkstop-map { height: 25vh; min-height: 140px; } }
+#walkstop-map .maplibregl-ctrl-top-left { display: none; } /* d: the back button has that corner; pinch to zoom */
+/* d: on a walk stop with its map, the top bar floats over the map as round buttons (as the City's app does), its words kept for
+   screen readers; once the stop has scrolled up over the map the bar turns solid again with its words (body.ws-solid) */
+body.wsfloat .appbar { position: fixed; top: 0; left: 0; right: 0; background: transparent; border-bottom-color: transparent; pointer-events: none;
+  padding-top: calc(6px + env(safe-area-inset-top)); transition: background-color .15s, border-color .15s; }
+body.wsfloat .appbar .ab-btn { pointer-events: auto; background: var(--epcg-card); box-shadow: 0 1px 6px rgba(0,40,60,.32); margin: 0 3px; }
+body.wsfloat .appbar .ab-mid { opacity: 0; }
+body.wsfloat.ws-solid .appbar { background: var(--epcg-card); border-bottom-color: var(--epcg-border); pointer-events: auto; padding-top: calc(2px + env(safe-area-inset-top)); }
+body.wsfloat.ws-solid .appbar .ab-btn { background: none; box-shadow: none; }
+body.wsfloat.ws-solid .appbar .ab-mid { opacity: 1; }
+body.wsfloat #walkstop-map { top: 0; }
+/* the preview's own band (never on the live hunt) stays readable above the floating buttons */
+body.wsfloat #preview:not([hidden]) { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; }
+body.wsfloat #preview:not([hidden]) ~ #appbar { top: var(--pvh, 22px); }
+#walkstop-lead .stand { margin-top: var(--epcg-space-2); }
+#walkstop-map[hidden] { display: none; }
+.ws-sheet { position: relative; z-index: 1; background: var(--epcg-card); margin: -18px calc(-1 * var(--epcg-space-4)) 0; padding: 0 var(--epcg-space-4);
+  border-radius: 18px 18px 0 0; box-shadow: 0 -4px 14px rgba(0,40,60,.14); min-height: calc(100vh - var(--appbarh) - var(--barh)); }
+.ws-sheet::before { content: ''; display: block; width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: var(--epcg-border); }
+.ws-sheet { padding-top: 8px; }
+#walkstop-map[hidden] + .ws-sheet { margin-top: 0; padding-top: 0; border-radius: 0; box-shadow: none; min-height: 0; }
+#walkstop-map[hidden] + .ws-sheet::before { display: none; }
+#screen-walkstop .ws-sheet .walk-photo, #screen-walkstop .ws-sheet .walk-photo:not(.small-photo) { margin-top: var(--epcg-space-3); }
+.pin.cur { z-index: 2; }
+.pin.cur .dot { width: 42px; height: 42px; font-size: 16px; background: var(--epcg-ink); box-shadow: 0 0 0 4px var(--pin-ring, var(--epcg-petrol)), 0 2px 6px rgba(0,40,60,.45); }
+/* Share (22 Nov 2026): the phone's own share menu, or the link copied where there is none */
+.share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 var(--epcg-space-2); padding: 0 16px; background: var(--epcg-card); color: var(--epcg-petrol);
+  border: 1.5px solid var(--epcg-border); border-radius: var(--epcg-radius-pill); font: 800 13px var(--epcg-font); letter-spacing: .6px; text-transform: uppercase; cursor: pointer; }
+.share-btn .ic { width: 18px; height: 18px; }
+/* The progress tab and drawer (22 Nov 2026, b; Jason: "have the new thing as a left side pop out to check your progress"). The tab
+   sits on the left edge below the map's zoom buttons, Petrol with "3/6"; the drawer is a sheet that slides in from the left with
+   every stop down the side, the metres between on the line that joins them. */
+/* d: low on the left, just above the bar, where a thumb finds it and no stop title ever sits under it */
+.rail-tab { position: fixed; left: 0; bottom: calc(var(--barh) + 20px + env(safe-area-inset-bottom)); z-index: 1080; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  width: 44px; min-height: 64px; padding: 6px 4px 6px 2px; background: var(--epcg-petrol); color: #fff; border: 0; border-radius: 0 14px 14px 0;
+  box-shadow: 2px 2px 10px rgba(0,40,60,.3); font: 800 13px var(--epcg-font); cursor: pointer; }
+.rail-tab .ic { width: 18px; height: 18px; }
+.rail-tab[hidden], body.typing .rail-tab { display: none; }
+/* 9 Dec 2026, b: the vista tab and drawer, the mirror of the progress tab on the right edge ("the right hand side currently has
+   nothing - it can be a drawer from there") */
+.rail-tab.vista-tab { left: auto; right: 0; padding: 6px 2px 6px 4px; border-radius: 14px 0 0 14px; box-shadow: -2px 2px 10px rgba(0,40,60,.3); }
+.vista-tab[hidden], body.typing .vista-tab { display: none; }
+/* 9 Dec 2026, c: on a map, the tabs sit in its bottom corners instead of on the screen's edges (they covered the text) */
+.rail-tab.in-map { position: absolute; z-index: 3; bottom: 36px; width: 40px; min-height: 56px; } /* d: both at one height, clear of the map credit (Jason: "Why are they different heights") */
+dialog.sheet.drawer.right { inset: 0 0 0 auto; border-radius: 16px 0 0 16px; box-shadow: -2px 0 16px rgba(0,40,60,.3); }
+dialog.sheet.drawer.right[open] { animation: drawer-in-r .22s ease-out; }
+@keyframes drawer-in-r { from { transform: translateX(100%); } }
+.vista-list { list-style: none; margin: 0; padding: var(--epcg-space-3) var(--epcg-space-4) var(--epcg-space-6); }
+.vista-item + .vista-item { margin-top: var(--epcg-space-5); padding-top: var(--epcg-space-5); border-top: 1px solid var(--epcg-line); }
+.vista-photo { display: block; width: 100%; height: auto; border-radius: var(--epcg-radius-card); }
+.vista-item .poi-credit { font-size: 11px; margin: 4px 0 var(--epcg-space-2); }
+.vista-name { margin: 0 0 4px; font-size: 17px; color: var(--epcg-petrol); }
+.vista-line { margin: 0 0 var(--epcg-space-3); }
+.vista-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--epcg-space-3); }
+.vista-acts .share-btn { margin: 0; }
+.vista-acts .poi-go { font-weight: 800; color: var(--epcg-petrol); }
+dialog.sheet.drawer { inset: 0 auto 0 0; margin: 0; width: min(86vw, 340px); max-width: none; height: 100%; height: 100dvh; max-height: none; border-radius: 0 16px 16px 0;
+  box-shadow: 2px 0 16px rgba(0,40,60,.3); padding-top: env(safe-area-inset-top); }
+dialog.sheet.drawer[open] { animation: drawer-in .22s ease-out; }
+dialog.sheet.drawer.dragging { animation: none; }
+@keyframes drawer-in { from { transform: translateX(-100%); } }
+.drawer-head { display: flex; align-items: center; gap: 8px; padding: 10px 6px 8px var(--epcg-space-4); border-bottom: 3px solid var(--epcg-lime); }
+.drawer-head > .ic { flex: none; color: var(--epcg-petrol); }
+.drawer-head .dh { flex: 1 1 auto; min-width: 0; }
+.drawer-head h2 { margin: 0; font-size: 19px; }
+.drawer-head .small { margin: 0; }
+.rail-list { list-style: none; margin: 0; padding: var(--epcg-space-3) 0 var(--epcg-space-5); }
+.rail-list .rr { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 48px; padding: 4px 4px; text-decoration: none; color: var(--epcg-ink); border-radius: var(--epcg-radius-card); }
+.rail-list .rr .d { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  border: 2.5px solid var(--epcg-petrol); background: var(--epcg-card); color: var(--epcg-petrol); font: 800 14px var(--epcg-font); position: relative; z-index: 1; }
+.rail-list .rr.seen .d { background: var(--epcg-pale); }
+.rail-list .rr .d .ic { width: 18px; height: 18px; }
+.rail-list .rr .t { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.rail-list .rr .s { display: block; font-size: 12.5px; font-weight: 600; color: var(--epcg-grey); margin-top: 1px; }
+.rail-list .rr[aria-current] { background: var(--epcg-pale); }
+.rail-list .rr[aria-current] .d { background: var(--trail, var(--epcg-petrol)); border-color: var(--trail, var(--epcg-petrol)); color: var(--trail-ink, #fff); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--trail, var(--epcg-petrol)); }
+.rail-list .rr[aria-current] .t { font-weight: 800; }
+.rail-list .rg { display: flex; align-items: center; gap: 12px; min-height: 30px; margin-left: 20px; padding-left: 21px; border-left: 3px solid var(--epcg-border); }
+.rail-list .rg span { font: 700 12px var(--epcg-font); color: var(--epcg-grey); }
+.rail-list .rg.on { border-left-color: var(--trail, var(--epcg-petrol)); border-left-width: 5px; padding-left: 19px; margin-left: 19px; }
+.rail-list .rg.on span { color: var(--epcg-ink); font-weight: 800; }
+
+/* ---- the reward (22 Nov 2026, f; Jason: "pressing the right answer doesnt feel rewarding, and the transition into the image is
+   sudden"). app.js's celebrate(), flyStar(), duckJump() and morphTo(); none of it runs under reduced motion. */
+.confetti { position: fixed; inset: 0; z-index: 1600; pointer-events: none; overflow: hidden; }
+dialog .confetti { position: absolute; }
+.confetti i { position: absolute; display: block; border-radius: 2px; will-change: transform, opacity; }
+.fly-star { position: fixed; z-index: 1601; pointer-events: none; width: 48px; height: 48px; will-change: transform; filter: drop-shadow(0 3px 6px rgba(0,40,60,.35)); }
+.fly-star::after { inset: 5px; }
+.choices button.right, .answer-row .btn.right { background: var(--epcg-teal); border-color: var(--epcg-teal); color: var(--epcg-ink); }
+.tick-in { display: inline-flex; vertical-align: -3px; margin-right: 6px; }
+.tick-in .ic { width: 18px; height: 18px; stroke-width: 3; }
+/* the photo is one element through the redraw, so the view transition glides it from the opened strip to its place */
+#stop-image .veil .hold { view-transition-name: kidphoto; }
+::view-transition-group(kidphoto) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+.veil .hold { transition: height .9s cubic-bezier(.2,.8,.2,1); }
+/* on the kids' one-screen layout the veiled strip is capped at 120 px; while it opens the cap lifts, so the photo really grows */
+body.kfit #screen-stop:not(.solved) .veil.opening { max-height: none; flex: none; }
+body.kfit #screen-stop:not(.solved) #stop-image:has(.veil.opening) { flex: none; overflow: visible; }
+.veil img.photo { transition: filter .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); }
+/* "You found it" bounces in, the duck pops up cheering, the star in it pops */
+.success.enter { animation: found-in .5s cubic-bezier(.2,1.3,.4,1) both; }
+.success.enter .duck-cheer { animation: duck-pop .7s .12s cubic-bezier(.2,1.6,.4,1) both; transform-origin: 50% 90%; }
+.success.enter h3 { animation: found-h .6s .1s cubic-bezier(.2,1.5,.4,1) both; transform-origin: 0 60%; }
+.success.enter .star-won .star { animation: pop .5s .35s ease-out both; }
+@keyframes found-in { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@keyframes duck-pop { 0% { opacity: 0; transform: scale(0) rotate(-25deg); } 60% { opacity: 1; transform: scale(1.15) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes found-h { from { opacity: 0; transform: scale(.6); } }
+
+/* ---- type hierarchy (22 Nov 2026, e; Jason: "there doesnt feel like a clear hierarchy of text when it comes to the pages -
+   everythign is loud and bold"). Measured on 22d: apart from the story, nearly every line on a screen was 700 or 800 and much of it
+   in capitals (rows, list titles, chips, distances, Stand here's landmark, Share, the bar's labels, outline buttons), so the title
+   had nothing to stand out from. Three levels now, after the EPCG screen scale (spec 2b: H2 800 capitals; subheading 600 sentence
+   case; body 400; small 13; kicker 700 capitals): the screen's title (800 capitals) and its one main button stay loud; labels,
+   rows and names are 600 in sentence case; supporting and body text is 400. */
+.ab-k { font-weight: 700; }                                            /* the kicker: the spec's 700 */
+.row .t, .list .t, .rail-list .rr .t { font-weight: 600; }             /* rows and stop lists: subheading weight */
+.row .d, .list .d { font-weight: 400; }
+.rail-list .rr[aria-current] .t { font-weight: 700; }
+.chips > li { font-weight: 600; }
+.stand .lm { font-weight: 600; }                                       /* Stand here's landmark: a label, not a second title */
+.steps li { font-weight: 400; }                                        /* turn by turn reads as text */
+.steps .m { font-weight: 600; color: var(--epcg-grey); }
+#screen-leg .leg-dir { font-weight: 500; }                             /* the written direction: the lead's 500 */
+.note-line { font-weight: 600; }
+.draft-line { font-weight: 500; }
+.task, #screen-stop .task { font-weight: 600; }                        /* the kids' question: first after the title, not shouted */
+.share-btn { font: 600 14px var(--epcg-font); letter-spacing: 0; text-transform: none; }
+.btn.secondary { font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: none; }   /* outline buttons step back from the filled one */
+.bi { font-weight: 600; font-size: 11px; letter-spacing: 0; text-transform: none; }               /* the bar's labels, quiet */
+.bi.next { font-weight: 800; letter-spacing: .2px; text-transform: uppercase; }                    /* its one main button stays loud */
+.bi.next.wide .k { font-weight: 600; letter-spacing: .4px; }                                       /* "Walk to" over the stop's name */
+
+/* ---------- WARM PAPER (9 Dec 2026, Jason: "reskin our entire app with the new warm paper scheme - the current app is very hard
+   on the eyes"). EPCG design system section 10 (7 Dec 2026): a cream ground (Sulpher Yellow, Wada 151) in place of white and of
+   whole Petrol grounds; Petrol for titles, chips, buttons and the brand; Ink for type; Gold in Lime's place; Ecru (Stone) for rules.
+   Grey never carries type here: it is 3.9:1 on the cream and 4.3:1 on the card, so --epcg-grey is Ink and secondary text is set
+   apart by size and weight. Cards and sheets are the cream lightened 60 per cent towards white (Petrol 8.3:1, Ink
+   12.9:1). Lines and pressed grounds are Stone mixed into the cream. White type stays only on Petrol or Ink fills. ---------- */
+:root {
+  --epcg-cream: #F5ECC2;
+  --epcg-stone: #C2AE93;
+  --epcg-paper: var(--epcg-cream);
+  --epcg-card: color-mix(in srgb, var(--epcg-cream) 40%, #fff);
+  --epcg-grey: var(--epcg-ink);
+  --epcg-lime: var(--epcg-gold);
+  --epcg-faint: var(--epcg-stone);
+  --epcg-pale: color-mix(in srgb, var(--epcg-stone) 20%, var(--epcg-cream));
+  --epcg-pale-warm: var(--epcg-pale);
+  --epcg-canvas: var(--epcg-cream);
+  --epcg-line: color-mix(in srgb, var(--epcg-stone) 50%, var(--epcg-card));
+  --epcg-line-soft: color-mix(in srgb, var(--epcg-stone) 25%, var(--epcg-card));
+  --epcg-border: color-mix(in srgb, var(--epcg-stone) 35%, var(--epcg-card));
+  --epcg-chip-border: var(--epcg-line);
+  --epcg-note-bg: var(--epcg-card);
+}
+body { background: var(--epcg-paper); }
+/* The opening screen stays on Petrol (Jason, 9 Dec 2026: "Opening screen keep as petrol"): its ground, first paint, sponsor
+   tiles and install button keep their white and Petrol as before; only the screens behind it are Warm paper. */
+</style>
+<script src="boot.js?v=next-2026-12-10c"></script>
+</head>
+<body>
+<!-- 5 Nov 2026: the icon set, Lucide 1.68.0 (ISC licence, credited on About), self-hosted as an inline sprite: 31 glyphs, drawn
+     in currentColor. A control shows one with <svg class="ic" aria-hidden="true"><use href="#i-name"/></svg>. -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/> <path d="M3 12h.01"/> <path d="M3 19h.01"/> <path d="M8 5h13"/> <path d="M8 12h13"/> <path d="M8 19h13"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/> <path d="M14 2v2"/> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/> <path d="M6 2v2"/></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/> <path d="M9 18h6"/> <path d="M10 22h4"/></symbol>
+<symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/> <circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/> <circle cx="18" cy="5" r="3"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9"/> <path d="M16.472 15a6 6 0 01-8.943 0"/> <path d="M9 10V9"/> <circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/> <path d="M16 9a5 5 0 0 1 0 6"/> <path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-locate" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/> <line x1="19" x2="22" y1="12" y2="12"/> <line x1="12" x2="12" y1="2" y2="5"/> <line x1="12" x2="12" y1="19" y2="22"/> <circle cx="12" cy="12" r="7"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/> <path d="M12 9v4"/> <path d="M12 17h.01"/></symbol>
+<symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/> <path d="M16 17h4"/> <path d="M4 13h4"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+<symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/> <path d="m2 2 20 20"/></symbol>
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/> <path d="M4 7h16"/> <path d="m16 21 4-4-4-4"/> <path d="M20 17H4"/></symbol>
+<symbol id="i-toilet" viewBox="0 0 24 24"><path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"/> <path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="m16 9-5.5 5.5L8 12"/></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/> <path d="M3 3v5h5"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/> <path d="M12 19V5"/></symbol>
+<symbol id="i-corner-up-left" viewBox="0 0 24 24"><path d="M20 20v-7a4 4 0 0 0-4-4H4"/> <path d="M9 14 4 9l5-5"/></symbol>
+<symbol id="i-corner-up-right" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/> <path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
+<symbol id="i-arrow-up-left" viewBox="0 0 24 24"><path d="M7 17V7h10"/> <path d="M17 17 7 7"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/> <path d="M7 17 17 7"/></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+<symbol id="i-move-horizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4"/> <path d="M2 12h20"/> <path d="m6 8-4 4 4 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/> <circle cx="12" cy="12" r="3"/></symbol>
+<!-- fix round, 5 Nov 2026: 14 more Lucide 1.68.0 glyphs (ISC), cut the same way (make_sprite.py): the toilets' features (accessibility,
+     baby, key-round, circle-dollar-sign, circle-x), the text audit's graphics (minus, text, wifi-off, share, square-plus, cloud-off,
+     utensils, mail, image) -->
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M21 5H3"/> <path d="M15 12H3"/> <path d="M17 19H3"/></symbol>
+<symbol id="i-accessibility" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/> <path d="m18 19 1-7-6 1"/> <path d="m5 8 3-3 5.5 3-2.36 3.5"/> <path d="M4.24 14.5a5 5 0 0 0 6.88 6"/> <path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></symbol>
+<symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/> <path d="M15 12h.01"/> <path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/> <path d="M9 12h.01"/></symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-circle-dollar-sign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/> <path d="M12 18V6"/></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/> <path d="M8.5 16.429a5 5 0 0 1 7 0"/> <path d="M5 12.859a10 10 0 0 1 5.17-2.69"/> <path d="M19 12.859a10 10 0 0 0-2.007-1.523"/> <path d="M2 8.82a15 15 0 0 1 4.177-2.643"/> <path d="M22 8.82a15 15 0 0 0-11.288-3.764"/> <path d="m2 2 20 20"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13"/> <path d="m16 6-4-4-4 4"/> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol>
+<symbol id="i-square-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M8 12h8"/> <path d="M12 8v8"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057"/> <path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78"/> <path d="m2 2 20 20"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/> <path d="M7 2v20"/> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/> <rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="m15 9-6 6"/> <path d="m9 9 6 6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/> <circle cx="9" cy="9" r="2"/> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+</svg>
+<div id="offline" class="banner" role="status" hidden><svg class="ic" aria-hidden="true" focusable="false" style="width:18px;height:18px;margin-right:6px"><use href="#i-wifi-off"/></svg>Offline<span class="sr-only">. Trails you have opened keep working.</span></div><!-- text audit 2 -->
+<div id="fatal" class="banner" role="alert" hidden>Something went wrong loading the trails. <button id="fatal-reload" type="button" style="font:inherit;font-weight:800;color:#fff;background:none;border:2px solid #fff;border-radius:6px;min-height:44px;padding:0 12px;margin-left:6px">Reload</button><span id="fatal-detail" style="display:block;font-weight:400;opacity:.8"></span></div>
+<div id="preview" class="preview-banner" hidden>Preview build for testing. Not the live hunt.</div>
+<div id="draft" class="draft-banner" hidden>Preview: draft clues, not checked on site</div>
+<!-- 5 Nov 2026 (review item 9): the top app bar on every inner screen. app.js sets the back link, the centred kicker and line,
+     and which right-side icons show (Additional reading, the voice note, the other version, reverse, About, more). -->
+<header id="appbar" class="appbar" hidden>
+  <div class="ab-left"><a id="ab-back" class="ab-btn" href="#" aria-label="Back"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></a></div>
+  <div class="ab-mid"><p id="ab-kicker" class="ab-k"></p><p id="ab-sub" class="ab-s"></p></div>
+  <div class="ab-right">
+    <button id="ab-audio" class="ab-btn" type="button" aria-haspopup="dialog" aria-controls="read-sheet" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-volume-2"/></svg></button>
+    <button id="ab-read" class="ab-btn" type="button" aria-haspopup="dialog" aria-controls="read-sheet" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg></button>
+    <a id="ab-who" class="ab-btn" href="#" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-smile"/></svg></a>
+    <button id="ab-rev" class="ab-btn" type="button" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg></button>
+    <a id="ab-info" class="ab-btn" href="#about" aria-label="About the trails" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info"/></svg></a>
+    <button id="ab-more" class="ab-btn" type="button" aria-haspopup="dialog" aria-label="More" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-ellipsis"/></svg></button>
+  </div>
+</header>
+<!-- Phase 5b: the welcome, shown once on the first open at the plain address (never over a #link). Its words come from
+     the event block in Working files/trails/site.yaml; switched off there, it never shows. Reworked 4 Nov 2026: Petrol,
+     the duck animated, the partner row and the sponsor band, both filled by app.js from site.yaml's logos (placeholders
+     until each organisation grants permission; check.py keeps them off any non-preview build). -->
+<!-- The duck intro (4 Nov 2026): the words are real text in the parchment from the first frame; every picture is decorative
+     and aria-hidden. app.js plays the intro (Web Animations) on the first open and from About's Replay intro; under
+     prefers-reduced-motion this layout simply shows, still. Skip sits last in the page order and takes focus while it plays. -->
+<section id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" tabindex="-1" hidden>
+  <div class="wfx" aria-hidden="true">
+    <img src="assets/intro/sparkle-3.webp" alt="" style="left:7%;top:11%;width:12px"><img src="assets/intro/sparkle-1.webp" alt="" style="left:84%;top:7%;width:10px">
+    <img src="assets/intro/sparkle-3.webp" alt="" style="left:20%;top:36%;width:9px"><img src="assets/intro/sparkle-3.webp" alt="" style="left:90%;top:29%;width:14px">
+    <img src="assets/intro/sparkle-1.webp" alt="" style="left:5%;top:63%;width:11px"><img src="assets/intro/sparkle-3.webp" alt="" style="left:74%;top:56%;width:8px">
+    <img src="assets/intro/sparkle-3.webp" alt="" style="left:42%;top:19%;width:7px"><img src="assets/intro/sparkle-3.webp" alt="" style="left:61%;top:84%;width:12px">
+  </div>
+  <div class="welcome-in">
+    <div id="welcome-parch" class="wparch">
+      <div id="welcome-duck" class="wp-duck" aria-hidden="true"><span class="wp-shade"></span><div class="d-bob"><img class="t-b" src="assets/intro/duck-tada-b-wings-level.webp" alt=""><img class="t-a" src="assets/intro/duck-tada-a-wings-up.webp" alt=""></div></div>
+      <div class="wp-roll wp-top" aria-hidden="true"><span class="wp-shade"></span><img src="assets/intro/parchment-roll-top.webp" alt=""></div>
+      <div class="wp-clip">
+        <div class="wp-sheet">
+          <ul id="welcome-partners" class="logos" aria-label="Partners"></ul>
+          <p class="kicker">Welcome to East Perth Trails</p>
+          <h1 id="welcome-title" class="display welcome-title"></h1>
+          <p id="welcome-dates" class="welcome-dates"></p>
+          <div class="rule" aria-hidden="true"></div>
+          <div id="welcome-by" class="welcome-by"></div><!-- ADAPTED 4 Nov 2026 (welcome fit): "Presented by" and one line per presenter from site.yaml (was one sentence, and #welcome-detail under it) -->
+          <button id="welcome-go" class="btn" type="button">Explore the trails</button>
+          <!-- 4 Nov 2026 (Jason: "add that as a button next to begin hunt - the webapp works a lot better without the browser
+               bars"): shown only where this phone can install the app and it is not installed yet (app.js) -->
+          <div id="welcome-install" class="welcome-install" hidden>
+            <button id="install-btn" class="btn secondary" type="button" aria-describedby="install-why">Add to your home screen</button>
+            <p id="install-why" class="install-why">Works best full screen, without the browser bars.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wp-roll wp-bot" aria-hidden="true"><span class="wp-shade"></span><img src="assets/intro/parchment-roll-bottom.webp" alt=""></div>
+      <div id="welcome-fly" class="wp-fly" aria-hidden="true">
+        <span class="f-dshadow"></span><span class="f-shadow"></span>
+        <div class="f-duck"><div class="f-bob"><div class="f-tilt"><img src="assets/intro/duck-fly-scroll-1-up.webp" alt=""><img src="assets/intro/duck-fly-scroll-2-level.webp" alt=""><img src="assets/intro/duck-fly-scroll-3-down.webp" alt=""><img src="assets/intro/duck-release-1-up.webp" alt=""><img src="assets/intro/duck-release-2-level.webp" alt=""><img src="assets/intro/duck-release-3-down.webp" alt=""></div></div></div>
+        <div class="f-scroll"><img src="assets/intro/scroll-fall-1.webp" alt=""><img src="assets/intro/scroll-fall-2.webp" alt=""><img src="assets/intro/scroll-fall-3.webp" alt=""><img src="assets/intro/scroll-fall-4.webp" alt=""></div>
+        <img class="f-fx" data-fx="dust" src="assets/intro/dust-3.webp" alt=""><img class="f-fx" data-fx="dust" src="assets/intro/dust-4.webp" alt=""><img class="f-fx" data-fx="dust" src="assets/intro/dust-2.webp" alt=""><img class="f-fx" data-fx="dust" src="assets/intro/dust-1.webp" alt="">
+        <img class="f-fx" data-fx="spark" src="assets/intro/sparkle-4.webp" alt=""><img class="f-fx" data-fx="spark" src="assets/intro/sparkle-2.webp" alt=""><img class="f-fx" data-fx="spark" src="assets/intro/sparkle-1.webp" alt=""><img class="f-fx" data-fx="spark" src="assets/intro/sparkle-2.webp" alt=""><img class="f-fx" data-fx="spark" src="assets/intro/sparkle-1.webp" alt="">
+      </div>
+    </div>
+  </div>
+  <!-- ADAPTED 4 Nov 2026 (welcome fit): the sponsor row sits on the Petrol at the foot of the one screen (was a white band) -->
+  <div id="welcome-band" class="welcome-band">
+    <p id="welcome-band-label">Supported by</p>
+    <ul id="welcome-sponsors" class="logos" aria-labelledby="welcome-band-label"></ul>
+  </div>
+  <button id="welcome-skip" class="welcome-skip" type="button" aria-label="Skip the intro" hidden>Skip</button>
+</section>
+<!-- 4 Nov 2026: iPhones and iPads have no install prompt a site can open, so "Add to your home screen" opens this how-to:
+     three steps, each with a simple drawing (decorative; the words carry the steps). A modal sheet over the welcome. -->
+<!-- ADAPTED 5 Nov 2026: one of the sheets (a native dialog with the handle and swipe down) -->
+<dialog id="ios-sheet" class="sheet ios-sheet" aria-labelledby="ios-title">
+  <div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="ios-title" tabindex="-1">Add to your home screen</h2><button id="ios-close" class="ib sheet-x" type="button" aria-label="Done, close the how-to"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
+  <div class="sheet-body ios-panel">
+    <ol class="ios-steps">
+      <li><svg class="ios-pic sq" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="1" y="1" width="62" height="62" rx="14" fill="#EEF5F8"/><path d="M25 27h-4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2V29a2 2 0 0 0-2-2h-4" fill="none" stroke="#004F71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 39V13M25 20l7-7 7 7" fill="none" stroke="#004F71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><svg class="ic" aria-hidden="true" focusable="false" style="width:22px;height:22px;color:var(--epcg-petrol)"><use href="#i-share"/></svg> <b>Share</b> <span id="ios-step1" class="small">(or the three dots first)</span></p></li><!-- text audit 2: the Share glyph and the menu item's own names -->
+      <li><svg class="ios-pic" viewBox="0 0 200 64" aria-hidden="true" focusable="false"><rect x="1" y="1" width="198" height="62" rx="12" fill="#EEF5F8"/><text x="16" y="38" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" fill="#12303F" textLength="132" lengthAdjust="spacingAndGlyphs">Add to Home Screen</text><rect x="160" y="19" width="26" height="26" rx="6" fill="none" stroke="#004F71" stroke-width="2.4"/><path d="M173 25v14M166 32h14" stroke="#004F71" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <p><svg class="ic" aria-hidden="true" focusable="false" style="width:22px;height:22px;color:var(--epcg-petrol)"><use href="#i-square-plus"/></svg> <b>Add to Home Screen</b></p></li>
+      <li><svg class="ios-pic" viewBox="0 0 200 64" aria-hidden="true" focusable="false"><rect x="1" y="1" width="198" height="62" rx="12" fill="#EEF5F8"/><text x="16" y="38" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" fill="#5E7986">Cancel</text><circle cx="168" cy="32" r="21" fill="none" stroke="#CEDC00" stroke-width="4"/><text x="168" y="38" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="16" font-weight="800" fill="#004F71">Add</text></svg>
+        <p><b>Add</b> <span class="small">(top right)</span></p></li>
+    </ol>
+    <p id="ios-note" class="small" hidden></p>
+  </div>
+</dialog>
+<!-- 4 Nov 2026 (Jason: "Electing to download the app into your phone should also come with all the audio"). Installing downloads
+     every trail, voice notes included: on Wi-Fi straight away, with this banner's progress bar; on mobile data or where the phone
+     cannot say, the question below first, asked once. app.js fills both. -->
+<div id="dl" class="dl" role="status" aria-live="polite" hidden>
+  <div class="row"><p id="dl-status"></p><button id="dl-close" type="button" hidden>OK</button></div>
+  <div id="dl-bar" class="progress" role="progressbar" aria-label="Downloading for offline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span style="width:0"></span></div>
+</div>
+<dialog id="dl-ask" class="sheet dl-ask" aria-labelledby="dl-ask-title" aria-describedby="dl-ask-size">
+  <div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><h2 id="dl-ask-title" tabindex="-1">Save for offline?</h2></div></div>
+  <div class="sheet-body">
+    <p id="dl-ask-size">About 9 MB, best on Wi-Fi.</p>
+    <button id="dl-now" class="btn" type="button">Download now</button>
+    <button id="dl-wait" class="btn secondary" type="button" aria-label="Wait for Wi-Fi">Later</button>
+  </div>
+</dialog>
+<main>
+
+<section id="screen-home" class="screen landing" aria-labelledby="home-title">
+  <!-- ADAPTED 5 Nov 2026 (review item 4): the mark and the title on one line, Save for offline (download) and About (info) as
+       icons beside them; Kids | Grown-ups as a segmented control with icons, no helper paragraphs -->
+  <div class="home-head">
+    <img src="assets/epcg-mark.png" alt="East Perth Community Group" width="360" height="212">
+    <h1 id="home-title" class="display">East Perth Trails</h1>
+    <button id="save-open" class="ab-btn" type="button" aria-haspopup="dialog" aria-controls="save-sheet" aria-label="Save every trail for offline"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span id="save-tick" class="tick" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></button>
+    <a class="ab-btn" href="#about" aria-label="About the trails"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info"/></svg></a>
+  </div>
+  <p id="home-kicker" class="kicker event-line" hidden></p>
+  <!-- 4 Nov 2026 (Jason): choose the level on Home, before opening a trail. Saved on this phone; change it here any time. -->
+  <section id="who-box" class="who-box" aria-labelledby="who-title">
+    <h2 id="who-title" class="sr-only">Who's walking?</h2>
+    <div class="who-btns" role="group" aria-labelledby="who-title">
+      <button class="who-btn" type="button" data-who="kids" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-smile"/></svg><span class="t">Kids</span><span id="who-stars" class="who-stars" aria-hidden="true" hidden><span class="star on"></span><b id="who-stars-n"></b></span></button>
+      <button class="who-btn" type="button" data-who="walk" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><span class="t">Grown-ups</span></button>
+    </div>
+  </section>
+  <p id="home-note" class="small home-note"></p>
+  <!-- 4 Nov 2026 (Jason): "make the trails a carousel that scrolls horizontally and wraps at both ends". app.js fills the
+       track (one slide per trail, A to H, and the copies at each end that make the wrap), the dots and the status line. No
+       autoplay. Phase 5b still holds: no map on Home. -->
+  <section id="trails-car" class="car" role="region" aria-roledescription="carousel" aria-label="The trails">
+    <div id="trail-cards" class="car-track"></div>
+    <div class="car-ctrl">
+      <button id="car-prev" class="car-arrow" type="button" aria-label="Previous trail" aria-controls="trail-cards"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div id="car-dots" class="car-dots" role="group" aria-label="Go to a trail"></div>
+      <button id="car-next" class="car-arrow" type="button" aria-label="Next trail" aria-controls="trail-cards"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p id="car-status" class="sr-only" aria-live="polite"></p>
+  </section>
+  <!-- (#stars-home, the stars row under the carousel, removed in the fix round, 5 Nov 2026, Jason: "the stars counter should
+       really just go onto the kids toggle bauble - right now once it appears it doesnt un-appear and it forces the page to scroll
+       down". The all-trails total is the badge on the Kids button above, #who-stars; each trail's stars stay on its card.) -->
+</section>
+
+<section id="screen-trail" class="screen" aria-labelledby="trail-title" hidden>
+  <h2 id="trail-title"></h2>
+  <p id="trail-meta" class="trail-meta"></p>
+  <div id="trail-safety"></div>
+  <div id="trail-body"></div>
+</section>
+
+<!-- ADAPTED 5 Nov 2026 (review item 7): the kids' start fits a 360 x 640 screen: the hunt's name, one line, its figures, two rows
+     that open sheets (getting there, safety), the duck in what is left, and Start pinned in the bottom bar (#kids-start),
+     opening the first stop. The grown-ups switch and trail G's reverse are icons in the top bar. -->
+<!-- ADAPTED 5 Nov 2026, later the same day (Jason: "each trail should lead with its map, a brief description of the trail, its own
+     landing page basically"): the kids' start and the walk overview are one pattern, the trail's landing page. The map as hero
+     (route and numbered stops in the trail colour), the trail's name, its description (trail.blurb), the figures as chips, where
+     it starts and the safety line as two rows that open sheets, the stops list, and Start or Carry on pinned in the bottom bar
+     (#kids-start, #walk-go). app.js fills both (renderLanding). -->
+<section id="screen-kids" class="screen landing-page" aria-labelledby="kids-title" hidden>
+  <div id="kids-body"></div>
+</section>
+<section id="screen-walk" class="screen landing-page" aria-labelledby="walk-title" hidden>
+  <div id="walk-body"></div>
+</section>
+
+<!-- ADAPTED 5 Nov 2026: photo first, the title, one Stand here line, the story. Back and Next are in the bottom bar (05i: Next is
+     "Walk to" the next stop, which opens the walk screen; the Directions item went);
+     Additional reading and the voice note are icons in the top bar. -->
+<!-- 22 Nov 2026 (walk mode, borrowed from the City's Perth Trails app; Jason: "definitely a massive improvement"): the walk's map
+     sits at the top, held there while the stop scrolls up over it like a sheet. The map is hidden where it cannot be drawn. -->
+<section id="screen-walkstop" class="screen" aria-labelledby="walkstop-title" hidden>
+  <div id="walkstop-map" class="ws-map" role="region" aria-label="Map of the walk" aria-describedby="walkstop-map-legend"></div>
+  <!-- d (Jason, 22 Nov 2026, on "are our bars taking up too much space"): the stop's name, its place and Stand here lead, then the
+       photo, so a stop opens on where to stand, not on a picture (the title had sat 75% down the screen, Stand here below the bar) -->
+  <div id="walkstop-sheet" class="ws-sheet">
+    <h2 id="walkstop-title"></h2>
+    <p id="walkstop-place" class="small"></p>
+    <div id="walkstop-lead"></div>
+    <div id="walkstop-photo"></div>
+    <div id="walkstop-body"></div>
+    <p id="walkstop-map-legend" class="sr-only"></p>
+  </div>
+</section>
+
+<!-- 05i (Jason, 5 Nov 2026: "this is for old people, that one button location should be all they need to press"; and for the kids:
+     "upon getting a star the intuition is to press next"). The walk screen between two stops, grown-ups' and kids': the next stop's
+     name, the leg's map, the turn-by-turn steps ending in Arrive, and Open in Maps. The bar's one button says "I'm here". -->
+<section id="screen-leg" class="screen" aria-labelledby="leg-title" hidden>
+  <h2 id="leg-title"></h2>
+  <div id="leg-body"></div>
+</section>
+
+<!-- ADAPTED 5 Nov 2026 (review item 8): About on one screen. The per-trail stop lists sit in a closed accordion per trail (every
+     stop's sources are also in its Additional reading sheet); links are 44 px rows. -->
+<section id="screen-about" class="screen" aria-labelledby="about-title" hidden>
+  <!-- text audit 2 (fix round, 5 Nov 2026): the heading is "Sources"; the paragraph keeps only the credit; the houses note is the
+       privacy line, shorter; the contact paragraph is the mail icon on the link row -->
+  <h2 id="about-title">Sources</h2>
+  <p>Source for the kids' hunts: City of Perth <i>Local Heritage Survey 2022</i>. Every stop's sources are behind its book icon.</p>
+  <div id="about-stops" class="about-trails"></div>
+  <p class="note-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Some stops are homes. Footpath only, no photos of the houses.</p>
+  <ul class="link-rows" style="margin-top:0"><li><a href="https://eastperthcommunity.org.au" rel="noopener" aria-label="Contact us: the East Perth Community Group, eastperthcommunity.org.au"><span style="display:inline-flex;align-items:center;gap:10px"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>eastperthcommunity.org.au</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li></ul>
+  <details class="credits"><summary>Credits<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+  <div id="about-pitstop"></div>
+  <!-- 9 Dec 2026: Engineers Australia is thanked here instead of carrying its logo (Perry Beor's advice to Jason: an
+       acknowledgement, not a branded product). Its walking tour guides are sources on trails B and C. -->
+  <h3>Thanks</h3>
+  <p class="small">With thanks to Engineers Australia, whose engineering heritage walking tours several of these stops draw on.</p>
+  <h3>Trail photos</h3>
+  <p id="home-credit" class="small"></p>
+  <h3>Icons</h3>
+  <p class="licence">Icons from Lucide (lucide.dev), version 1.68.0, used under the ISC licence:
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Some of these icons derive from Feather, copyright (c) 2013 to present Cole Bemis, used under the MIT licence.</p></details>
+  <ul class="link-rows">
+    <li id="about-welcome" hidden><button id="about-welcome-btn" type="button">Replay intro<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button></li>
+    <li><button id="about-reset" type="button" aria-label="Reset all trails: clears every star and the stops you have seen"><span id="about-reset-t">Reset all trails</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg></button></li>
+    <li><a href="privacy.html">Privacy<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+  </ul>
+  <p class="colophon">Presented by the East Perth Community Group Inc. <span id="app-version"></span></p>
+</section>
+
+<section id="screen-map" class="screen" aria-labelledby="map-title" hidden>
+  <h2 id="map-title" class="sr-only">Map</h2>
+  <div id="storage-warn" class="panel note" hidden>
+    <p>This browser is not saving progress, so closing the tab will lose your stars. Keep the tab open, or use the paper sheet.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the hunt route"></div>
+  <p id="map-legend" class="sr-only"></p><!-- text audit, 5 Nov 2026: the map shows the line; the legend is for screen readers -->
+
+  <p id="nudge" class="nudge" aria-live="polite"></p>
+  <button id="locate" class="btn secondary" type="button" aria-label="Show where I am" style="display:inline-flex;align-items:center;justify-content:center;gap:8px"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-locate"/></svg>My location</button><!-- text audit 2: the locate glyph -->
+
+  <p class="small" style="margin-top: var(--epcg-space-2)">Your location stays on this phone.</p><!-- text audit: the privacy line kept, shorter -->
+  <!-- 4 Nov 2026: the old install tip that sat here moved to the welcome, as its "Add to your home screen" button -->
+</section>
+
+<section id="screen-stops" class="screen" aria-labelledby="stops-title" hidden>
+  <h2 id="stops-title" class="sr-only">Stops</h2><!-- text audit: the top bar says Stops -->
+  <p id="stops-progress" class="small"></p>
+  <div class="progress" aria-hidden="true"><span id="stops-bar" style="width:0"></span></div>
+  <ul id="stop-list" class="list"></ul>
+</section>
+
+<!-- ADAPTED 5 Nov 2026 (review item 1): task first. The title, the place with the stop's stars, then the question and its answers,
+     then the photo as a slim veiled strip (it grows to the whole photo on a right answer), then the grown-ups' row that opens a
+     sheet. Solved, the opened photo moves up under the title (CSS order), the story and the bonus under it. Hint, Map, Pit stop
+     and Next are in the bottom bar; Additional reading is the book in the top bar. -->
+<section id="screen-stop" class="screen" aria-labelledby="stop-title" hidden>
+  <h2 id="stop-title"></h2>
+  <p class="stop-meta"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg><span id="stop-place"></span><span id="stop-stars"></span></p>
+  <div id="stop-warn"></div>
+  <div id="stop-image"></div>
+  <div id="stop-body"></div>
+  <div id="stop-adult"></div>
+</section>
+
+<section id="screen-tray" class="screen" aria-labelledby="tray-title" hidden>
+  <h2 id="tray-title" class="sr-only">Stars</h2><!-- text audit: the top bar says Stars -->
+  <p id="tray-intro" hidden></p>
+  <div id="tray" class="stars-board" aria-label="Your progress"></div>
+  <div id="tray-note"></div>
+  <div id="tray-finish"></div>
+  <div class="restore-box">
+    <button id="tray-reset" class="btn secondary" type="button">Start again</button>
+  </div>
+</section>
+
+<!-- 9 Dec 2026, g (Jason: "The last stop can lead to a congratulations page you've completed the trail - and then have a button to
+     open the pit stops so they can grab a cool drink or lunch nearby"): the grown-ups' walk ends here, #a-walk-done -->
+<section id="screen-walkdone" class="screen" aria-labelledby="walkdone-title" hidden>
+  <div class="screen-head"><div><p class="kicker">You did it</p><h2 id="walkdone-title"></h2></div></div>
+  <div id="walkdone-body"></div>
+</section>
+
+<section id="screen-finish" class="screen" aria-labelledby="finish-title" hidden><!-- ADAPTED 5 Nov 2026: its kicker stays here, under the top app bar -->
+  <div class="screen-head"><div><p id="finish-kicker" class="kicker">You did it</p>
+  <h2 id="finish-title" class="sr-only">Finish</h2></div><img id="finish-duck" class="duck" data-pose="medal" src="assets/duck-wave.webp" alt=""></div>
+  <!-- 4 Nov 2026: the finish is a stars summary and the next-trail handoff. No code, no badge. -->
+  <div id="finish-done" hidden>
+    <div id="finish-stars"></div>
+    <div id="finish-note"></div>
+    <div id="finish-pit"></div>
+    <div id="finish-next"></div>
+  </div>
+  <div id="finish-count" hidden>
+    <div class="gecko-total"><img src="assets/gecko.webp" alt=""><span id="finish-count-n"></span></div>
+    <div id="finish-count-stars"></div>
+    <ul id="finish-count-list" class="small"></ul>
+    <p id="finish-count-note" class="small"></p>
+    <div id="finish-count-next"></div>
+  </div>
+  <button id="finish-reset" class="btn secondary" type="button">Start again</button>
+</section>
+
+</main>
+<!-- The test panel (?test=1) sits outside main (4 Nov 2026): inside it, its state dump took all of the kids' start's
+     one-screen height and hid the start button -->
+<section id="test-panel" aria-label="Test panel" hidden>
+  <p class="kicker">Test panel</p>
+  <button id="test-reset" class="btn secondary" type="button">Reset progress</button>
+  <button id="test-reveal" class="btn secondary" type="button">Solve this stop</button>
+  <p class="small">Solve this stop marks the task solved; on a solved stop with a bonus question, it marks the bonus solved.</p>
+  <pre id="test-state"></pre>
+</section>
+<!-- 5 Nov 2026 (review item 2): the bottom bar, one nav on every trail screen, icon and visible label on every item. app.js shows the
+     items each screen needs: a kids' stop Hint, Map, Pit stop, Next; a walk stop Back, Map, Pit stop, Next (05i: "Walk to", and
+     "I'm here" on the walk screen between stops, which has Back, Map, Pit stop and it); the hunt's
+     lists Map, Stops, Stars, Pit stop (and the gecko counter on a count); the kids' start and the walk overview Pit stop and their
+     pinned Start. It replaces the three-word tabs, the floating pit stop pill and the stacked walk buttons. -->
+<nav id="bbar" class="bbar" aria-label="Trail" hidden>
+  <a id="bar-back" class="bi" href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg><span>Back</span></a>
+  <button id="bar-hint" class="bi" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lightbulb"/></svg><span>Hint</span></button>
+  <a id="bar-map" class="bi" href="#map" data-tab="map"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-map"/></svg><span>Map</span></a>
+  <a id="bar-stops" class="bi" href="#stops" data-tab="stops"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span>Stops</span></a>
+  <a id="tab-tray" class="bi" href="#tray" data-tab="tray"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span id="tab-tray-label">Stars</span></a>
+  <button id="pit-btn" class="bi" type="button" aria-haspopup="dialog" aria-controls="pit-sheet" aria-expanded="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><span>Pit stop</span></button>
+  <button id="gecko-fab" class="bi gecko" type="button" aria-label="I spotted a gecko"><img src="assets/gecko.webp" alt=""><span data-geckos="">0</span></button>
+  <a id="bar-next" class="bi next" href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span id="bar-next-label">Next</span></a>
+  <button id="kids-start" class="bgo" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span id="kids-start-label">Start the hunt</span></button>
+  <a id="walk-go" class="bgo" href="#"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-footprints"/></svg><span id="walk-go-label">Start at stop 1</span></a>
+</nav>
+<!-- 22 Nov 2026 (walk mode), b (Jason: "I don't think we need both bottom bars right - have the new thing as a left side pop out
+     to check your progress"): a tab on the screen's left edge on a walk stop and the walk screen between two stops, "3/6", that
+     opens the progress drawer (#rail-drawer) from the left. -->
+<!-- 9 Dec 2026, b: the vista tab on the right edge, opening the vista drawer (#vista-drawer) -->
+<button id="vista-tab" class="rail-tab vista-tab" type="button" aria-haspopup="dialog" aria-controls="vista-drawer" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-image"/></svg><span id="vista-tab-n" aria-hidden="true"></span></button>
+<button id="rail-tab" class="rail-tab" type="button" aria-haspopup="dialog" aria-controls="rail-drawer" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span id="rail-tab-n" aria-hidden="true"></span></button>
+<!-- toasts (review item 10): one-line feedback above the bar; the region is always present so each new toast is announced -->
+<div id="toasts" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="coach" class="coach" role="status" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg><span aria-hidden="true">Swipe</span><span class="sr-only">Swipe for the next stop</span></div>
+<div id="swipe-hint" class="swipe-hint" aria-hidden="true" hidden><span class="disc"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span><b></b></div>
+<!-- 5 Nov 2026 (review item 3): the sheets. All are the one component: a native <dialog> (showModal: the page behind inert, the
+     scrim, focus inside), a drag handle, swipe down to close, Escape, a labelled close icon, focus back to the trigger. -->
+<!-- The pit stop (4 Nov 2026): nearest cafes, food places and public toilets from trails-data.js (pitstop), so it works offline.
+     ADAPTED 5 Nov 2026: Coffee and food | Toilets as a toggle, Use my location as the locate icon, the list scrolls inside. -->
+<dialog id="pit-sheet" class="sheet tall" aria-labelledby="pit-title">
+  <div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><h2 id="pit-title" tabindex="-1">Pit stop</h2>
+      <button id="pit-locate" class="ib" type="button" aria-label="Use my location: sort from where I am"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-locate"/></svg></button>
+      <button id="pit-close" class="ib sheet-x" type="button" aria-label="Close the pit stop list"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+    <p id="pit-from" class="small" style="margin:0"></p>
+    <div class="seg" role="group" aria-label="Show">
+      <button id="pit-show-cafes" type="button" data-pit-tab="cafes" aria-pressed="true" aria-controls="pit-cafes"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Food</button>
+      <button id="pit-show-toilets" type="button" data-pit-tab="toilets" aria-pressed="false" aria-controls="pit-toilets"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-toilet"/></svg>Toilets</button>
+    </div>
+    <p id="pit-status" class="small" aria-live="polite" style="margin:0"></p></div>
+  <div class="sheet-body">
+    <h3 id="pit-cafes-h" class="sr-only">Coffee and food</h3>
+    <ul id="pit-cafes" class="pit-list" aria-labelledby="pit-cafes-h"></ul>
+    <h3 id="pit-toilets-h" class="sr-only">Public toilets</h3>
+    <ul id="pit-toilets" class="pit-list" aria-labelledby="pit-toilets-h" hidden></ul>
+    <p id="pit-credit" class="small"></p>
+  </div>
+</dialog>
+<!-- Additional reading (4 Nov 2026): a stop's sources, and its voice note and words once it has one. app.js fills it. -->
+<dialog id="read-sheet" class="sheet" aria-labelledby="read-title" aria-describedby="read-stop">
+  <div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><h2 id="read-title" tabindex="-1">Additional reading</h2><button id="read-close" class="ib sheet-x" type="button" aria-label="Close the additional reading"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
+  <div class="sheet-body">
+    <p id="read-stop"></p>
+    <div id="read-body"></div>
+  </div>
+</dialog>
+<!-- Save for offline (4 Nov 2026, on Home; ADAPTED 5 Nov 2026: a sheet from the download icon in Home's header) -->
+<dialog id="save-sheet" class="sheet" aria-labelledby="save-title">
+  <div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><h2 id="save-title" tabindex="-1">Save for offline</h2><button id="save-close" class="ib sheet-x" type="button" aria-label="Close save for offline"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
+  <div class="sheet-body">
+    <section id="save-box" class="save-sheet-box">
+      <p id="save-text" hidden></p><!-- text audit: the title and the button's size say it -->
+      <!-- 4 Nov 2026: the voice notes too, as a choice with their size; app.js shows it once there are voice notes -->
+      <label id="save-audio-row" class="save-audio" hidden><input id="save-audio" type="checkbox"><span id="save-audio-text">Include the voice notes</span></label>
+      <button id="save-btn" class="btn" type="button">Save everything for offline</button>
+      <div id="save-bar" class="progress" role="progressbar" aria-label="Saving for offline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span style="width:0"></span></div>
+      <p id="save-status" class="small" aria-live="polite"></p>
+    </section>
+  </div>
+</dialog>
+<!-- The general sheet: For the grown-ups, To the next stop (with Open in Maps), Getting there, Safety (once, as a gate, before a
+     trail's first stop), and More. app.js fills its title and body each time it opens. -->
+<!-- 22 Nov 2026, b: the progress drawer, one of the sheets (the same close, Escape, scrim, inert page and focus return), but from the
+     left: every stop of the walk down the side with the metres between, the stop you are at filled, visited stops ticked. A swipe
+     to the left closes it. app.js fills it (paintRail). -->
+<dialog id="rail-drawer" class="sheet drawer" aria-labelledby="rail-title">
+  <div class="drawer-head"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg><div class="dh"><h2 id="rail-title" tabindex="-1">Quick navigation</h2><p id="rail-sub" class="small"></p></div><button class="ib sheet-x" type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-body"><ol id="rail-list" class="rail-list"></ol></div>
+</dialog>
+<!-- 9 Dec 2026, b: the vista drawer, from the right: each old photo with its credit, its then-and-now line, Show on map. app.js fills it (paintVista). -->
+<dialog id="vista-drawer" class="sheet drawer right" aria-labelledby="vista-title">
+  <div class="drawer-head"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-image"/></svg><div class="dh"><h2 id="vista-title" tabindex="-1">Then and now</h2><p id="vista-sub" class="small"></p></div><button class="ib sheet-x" type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-body"><ol id="vista-list" class="vista-list"></ol></div>
+</dialog>
+<dialog id="gen-sheet" class="sheet" aria-labelledby="gen-title">
+  <div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><svg id="gen-icon" class="ic" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><h2 id="gen-title" tabindex="-1"></h2><button id="gen-close" class="ib sheet-x" type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
+  <div id="gen-body" class="sheet-body"></div>
+</dialog>
+<script type="module" src="app.js?v=next-2026-12-10c"></script>
+</body>
+</html>

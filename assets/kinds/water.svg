@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: water, reeds and a footbridge">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 150 H360"/>
+<path d="M70 150 V128 M70 128 H330 M330 150 V128 M110 128 V150 M150 128 V150 M190 128 V150 M230 128 V150 M270 128 V150 M310 128 V150"/>
+<path d="M40 190 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+<path d="M60 225 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+<path d="M90 258 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+<path d="M44 150 c-4 -30 -2 -52 6 -76 M52 150 c2 -24 8 -40 18 -58 M36 150 c-8 -18 -16 -28 -26 -36"/>
+<path d="M356 150 c4 -30 2 -52 -6 -76 M348 150 c-2 -24 -8 -40 -18 -58 M364 150 c8 -18 16 -28 26 -36"/>
+</g>
+<path d="M0 296 H400" stroke="#5BC2E7" stroke-width="8"/>
+</svg>

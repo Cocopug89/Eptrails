@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: a post box and a sign on a post">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 250 H380"/>
+<path d="M120 250 V120 c0 -30 60 -30 60 0 V250 M120 120 H180 M134 146 H166"/>
+<path d="M260 250 V70 M226 70 H294 V118 H226 Z M238 86 H282 M238 102 H270"/>
+</g>
+<path d="M0 296 H400" stroke="#49C5B1" stroke-width="8"/>
+</svg>

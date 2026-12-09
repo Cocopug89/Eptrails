@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: a standing figure on a stone plinth">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 250 H380"/>
+<path d="M150 250 V206 H250 V250 M140 206 H260 M160 226 H240"/>
+<circle cx="200" cy="62" r="16"/>
+<path d="M200 78 V92 M178 96 c8 -6 36 -6 44 0 L230 150 M178 96 L170 150"/>
+<path d="M222 104 L248 128 L262 120"/>
+<path d="M178 104 L166 140"/>
+<path d="M184 150 L180 206 M216 150 L220 206 M172 150 H228"/>
+</g>
+<path d="M0 296 H400" stroke="#49C5B1" stroke-width="8"/>
+</svg>

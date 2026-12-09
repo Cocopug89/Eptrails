@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: a park with trees, a path and a bench">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 210 H380"/>
+<path d="M110 210 V150 M110 150 c-46 4 -62 -30 -44 -54 c-8 -34 30 -56 52 -36 c24 -22 62 2 50 34 c22 22 4 60 -58 56"/>
+<path d="M290 210 V164 M290 164 c-34 2 -46 -22 -32 -40 c-4 -26 24 -40 40 -26 c18 -14 44 4 36 26 c16 18 0 42 -44 40"/>
+<path d="M170 290 C190 250 210 236 236 210"/>
+<path d="M250 290 C262 252 270 236 280 210"/>
+<path d="M176 196 H232 M176 186 H232 M182 186 V206 M226 186 V206"/>
+</g>
+<path d="M0 296 H400" stroke="#49C5B1" stroke-width="8"/>
+</svg>

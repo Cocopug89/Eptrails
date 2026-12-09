@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: a seat by the water">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 250 H380"/>
+<path d="M110 190 H290 M110 190 V250 M290 190 V250 M120 170 H280 M120 130 H280 V170 M120 130 V170"/>
+<path d="M40 228 c15 -10 30 -10 45 0 s30 10 45 0 M270 228 c15 -10 30 -10 45 0 s30 10 45 0"/>
+</g>
+<path d="M0 296 H400" stroke="#49C5B1" stroke-width="8"/>
+</svg>

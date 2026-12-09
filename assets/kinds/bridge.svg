@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: a bridge over water">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 150 H380 M20 170 H380"/>
+<path d="M60 170 V250 M150 170 V250 M250 170 V250 M340 170 V250"/>
+<path d="M60 240 c15 -30 75 -30 90 0 M150 240 c25 -30 75 -30 100 0 M250 240 c15 -30 75 -30 90 0"/>
+<path d="M20 150 V130 M380 150 V130 M20 130 H380"/>
+</g>
+<path d="M0 296 H400" stroke="#49C5B1" stroke-width="8"/>
+</svg>

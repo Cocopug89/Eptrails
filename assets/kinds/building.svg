@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: an old two-storey building with a pitched roof, windows and a door">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 250 H380"/>
+<path d="M90 250 V120 H310 V250"/>
+<path d="M78 124 L200 60 L322 124"/>
+<path d="M200 78 V96"/>
+<path d="M116 146 h36 v34 h-36 z M182 146 h36 v34 h-36 z M248 146 h36 v34 h-36 z"/>
+<path d="M116 200 h36 v30 h-36 z M248 200 h36 v30 h-36 z"/>
+<path d="M182 250 V212 c0 -14 36 -14 36 0 V250"/>
+</g>
+<path d="M0 296 H400" stroke="#49C5B1" stroke-width="8"/>
+</svg>

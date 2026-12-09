@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing: an artwork in a frame of dashes, its photo to come">
+<rect width="400" height="300" fill="#EEF5F8"/>
+<g fill="none" stroke="#004F71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 250 H380"/>
+<path d="M110 60 H290 V220 H110 Z" stroke-dasharray="14 10"/>
+<path d="M150 190 c20 -70 40 -90 50 -90 s30 20 50 90"/>
+<circle cx="200" cy="100" r="14"/>
+<path d="M150 190 H250"/>
+</g>
+<path d="M0 296 H400" stroke="#49C5B1" stroke-width="8"/>
+</svg>
