@@ -512,6 +512,11 @@ button.linkish { background: none; border: 0; padding: 0; font: inherit; font-we
 .list .seen .num { background: var(--epcg-gold); color: var(--epcg-ink); }
 .words, .adult { margin: var(--epcg-space-4) 0; border-top: 1px solid var(--epcg-line-soft); padding-top: var(--epcg-space-2); }
 .words summary, .adult summary { cursor: pointer; font-weight: 800; color: var(--epcg-petrol); min-height: 44px; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
+.words summary { list-style: none; justify-content: space-between; border: 2px solid var(--epcg-petrol); border-radius: 8px; padding: 0 var(--epcg-space-3); }
+.words summary::-webkit-details-marker { display: none; }
+.words summary .ic { width: 20px; height: 20px; transition: transform .2s; }
+.words[open] summary .ic { transform: rotate(180deg); }
+.words[open] summary { margin-bottom: var(--epcg-space-2); }
 .adult { background: var(--epcg-pale); border-top: 0; border-left: 2.6px solid var(--epcg-gold); border-radius: 0 var(--epcg-radius-panel) var(--epcg-radius-panel) 0; padding: var(--epcg-space-2) var(--epcg-space-4) var(--epcg-space-3); }
 .adult .walk-text p { font-size: 15px; }
 .adult .cite { color: var(--epcg-ink); }
@@ -1232,7 +1237,7 @@ body { background: var(--epcg-paper); }
 /* The opening screen stays on Petrol (Jason, 9 Dec 2026: "Opening screen keep as petrol"): its ground, first paint, sponsor
    tiles and install button keep their white and Petrol as before; only the screens behind it are Warm paper. */
 </style>
-<script src="boot.js?v=next-2026-12-10c"></script>
+<script src="boot.js?v=next-2026-12-10d"></script>
 </head>
 <body>
 <!-- 5 Nov 2026: the icon set, Lucide 1.68.0 (ISC licence, credited on About), self-hosted as an inline sprite: 31 glyphs, drawn
@@ -1698,6 +1703,6 @@ Some of these icons derive from Feather, copyright (c) 2013 to present Cole Bemi
     <div class="sheet-head"><svg id="gen-icon" class="ic" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><h2 id="gen-title" tabindex="-1"></h2><button id="gen-close" class="ib sheet-x" type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
   <div id="gen-body" class="sheet-body"></div>
 </dialog>
-<script type="module" src="app.js?v=next-2026-12-10c"></script>
+<script type="module" src="app.js?v=next-2026-12-10d"></script>
 </body>
 </html>

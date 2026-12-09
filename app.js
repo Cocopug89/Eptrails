@@ -8,7 +8,7 @@
 // bragging rights only: no letters, secret words, finish codes, venue card, badge or pin. The prototype's letters, codes
 // and saved progress (eph.v1, eph.v2) are not read: this build starts clean under its own key.
 
-const VERSION = 'next-2026-12-10c'; // must match version.txt; check.py compares every copy
+const VERSION = 'next-2026-12-10d'; // must match version.txt; check.py compares every copy
 // Phase 5 (3 Nov 2026): trails B and C (walk and talk), trail D (the Gecko Art Walk: walk, and the kids' gecko count, a
 // kids' version with its own stops and route and no answers), held stops (walk.held), artist credits, real handoffs.
 // ept.v1 (4 Nov 2026): {v: 1, cur, who: 'kids' | 'walk', welcome: {id, at}, safety: {trail id: 'start' | stop id},
@@ -2200,8 +2200,9 @@ function openReading(st, from, kids = false, toPlayer = false) {
   $('read-body').replaceChildren(...[
     player ? el('h3', {}, 'Voice note') : null,
     player,
+    // 10 Dec 2026 (Jason could not see the transcripts): a chevron and "Read the transcript", so the fold reads as one
     // "Show the words": the voice note's script, which is its transcript. Shown only when a script exists.
-    player && w.transcript ? el('details', { class: 'words' }, el('summary', { 'aria-label': 'Show the words of the voice note' }, 'Transcript'), paras(w.transcript)) : null,
+    player && w.transcript ? el('details', { class: 'words' }, el('summary', { 'aria-label': 'Show the words of the voice note' }, el('span', {}, 'Read the transcript'), icn('chevron-down')), paras(w.transcript)) : null,
     el('h3', {}, 'Sources'),
     sourceList(st),
   ].filter(Boolean));
