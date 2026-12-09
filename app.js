@@ -8,7 +8,7 @@
 // bragging rights only: no letters, secret words, finish codes, venue card, badge or pin. The prototype's letters, codes
 // and saved progress (eph.v1, eph.v2) are not read: this build starts clean under its own key.
 
-const VERSION = 'next-2026-12-10j'; // must match version.txt; check.py compares every copy
+const VERSION = 'next-2026-12-10l'; // must match version.txt; check.py compares every copy
 // Phase 5 (3 Nov 2026): trails B and C (walk and talk), trail D (the Gecko Art Walk: walk, and the kids' gecko count, a
 // kids' version with its own stops and route and no answers), held stops (walk.held), artist credits, real handoffs.
 // ept.v1 (4 Nov 2026): {v: 1, cur, who: 'kids' | 'walk', welcome: {id, at}, safety: {trail id: 'start' | stop id},
@@ -2479,8 +2479,8 @@ function renderCountFinish() {
   $('finish-count-note').textContent = 'Local artist Andrew Hawes painted around 150 geckos to mark the whole art trail, so there are plenty more to find.';
   const ul = $('finish-count-list'); ul.className = 'stars-list tiles'; // fix round: tiles, the stop's number and its geckos
   ul.replaceChildren(...list.filter((st) => s.stops[st.id]).map((st) =>
-    el('li', {}, el('span', { class: 'num', 'aria-hidden': 'true' }, String(list.indexOf(st) + 1)), el('span', { class: 'st g', 'aria-hidden': 'true' }, String(s.stops[st.id].geckos || 0)),
-      el('span', { class: 'sr-only' }, `${st.name}: ${geckoWord(s.stops[st.id].geckos || 0)}`))));
+    el('li', {}, el('a', { class: 'tile', href: `#${stopHash(st.id)}` }, el('span', { class: 'num', 'aria-hidden': 'true' }, String(list.indexOf(st) + 1)), el('span', { class: 'st g', 'aria-hidden': 'true' }, String(s.stops[st.id].geckos || 0)),
+      el('span', { class: 'sr-only' }, `${st.name}: ${geckoWord(s.stops[st.id].geckos || 0)}`)))));
   $('finish-count-next').replaceChildren(...[T.end_hub ? whatNext(handoff(T, T.end_hub, true, 'kids')) : null].filter(Boolean)); // fix round: a row, the handoff in its sheet
 }
 
@@ -2833,8 +2833,10 @@ function starsBoard(s) {
     el('p', { class: 'stars-total' }, el('span', { class: 'star on big', 'aria-hidden': 'true' }), el('span', {}, el('b', { 'data-stars': n }, String(n)), ` / ${m}`, el('span', { class: 'sr-only' }, ' stars'))),
     el('ul', { class: 'stars-list tiles' }, ...ORDERED.map((st) => {
       const r = s.stops[st.id];
-      return el('li', { 'data-stop': st.id, class: r?.done ? 'done' : '' }, el('span', { class: 'num', 'aria-hidden': 'true' }, String(stopNumber(st))),
-        el('span', { class: 'sr-only' }, `Stop ${stopNumber(st)}, ${st.name}: `), starIcons(starsAt(st, r), starsMaxAt(st), `${starsAt(st, r)} of ${starWord(starsMaxAt(st))}`));
+      // 9 Dec 2026 (Jason: "your stats page should let you click into questions to complete it"): each tile opens its stop
+      return el('li', { 'data-stop': st.id, class: r?.done ? 'done' : '' }, el('a', { class: 'tile', href: `#${stopHash(st.id)}` },
+        el('span', { class: 'num', 'aria-hidden': 'true' }, String(stopNumber(st))),
+        el('span', { class: 'sr-only' }, `Stop ${stopNumber(st)}, ${st.name}: `), starIcons(starsAt(st, r), starsMaxAt(st), `${starsAt(st, r)} of ${starWord(starsMaxAt(st))}`)));
     })));
 }
 
