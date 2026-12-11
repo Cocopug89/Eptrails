@@ -825,8 +825,9 @@ body.barred #toasts { bottom: calc(var(--barh) + var(--epcg-space-3) + env(safe-
    Open in Maps. The grown-ups' screen scrolls if it must; the kids' one fits one screen (body.kfit, below). */
 #legscr-map { isolation: isolate; position: relative; z-index: 0; height: 230px; margin: 0 0 var(--epcg-space-2); background: var(--epcg-pale); border: 1px solid var(--epcg-border); border-radius: var(--epcg-radius-panel); overflow: hidden; }
 #legscr-map > .map-canvas, #legscr-map > svg { display: block; width: 100%; height: 100%; }
+#screen-leg .leg-dir-txt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; } /* 11 Dec 2026: on the span, not the button, which Safari will not clamp */
 #leg-title { margin-bottom: var(--epcg-space-2); }
-#screen-leg .leg-dir { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; width: 100%; margin: 0 0 var(--epcg-space-2); padding: 0; background: none; border: 0; font: 600 16px/1.4 var(--epcg-font); color: var(--epcg-ink); text-align: left; cursor: pointer; }
+#screen-leg .leg-dir { display: block; width: 100%; margin: 0 0 var(--epcg-space-2); padding: 0; background: none; border: 0; font: 600 16px/1.4 var(--epcg-font); color: var(--epcg-ink); text-align: left; cursor: pointer; }
 #screen-leg .maps-btn { width: 100%; margin: 0 0 var(--epcg-space-2); }
 .steps li[hidden] { display: none; }
 .steps li.more:not([hidden]) { display: block; padding: 0; } /* 05j: :not([hidden]), or this rule beat li[hidden] and drew "+0" on every kids' walk screen */
@@ -942,6 +943,8 @@ body.kfit > main > .screen:not([hidden]) { flex: 1 1 auto; min-height: 0; displa
 body.kfit > main > .screen > * { flex: none; }
 /* clamps: a few lines, the whole text one tap away in a sheet */
 .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; width: 100%; padding: 0; margin: 0; background: none; border: 0; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+button.clamp { display: block; } /* 11 Dec 2026: Safari will not clamp a <button>, so a clamped button carries its words in .ct, which takes the button's line count */
+button.clamp > .ct { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: inherit; overflow: hidden; }
 .clamp:focus-visible { outline: 3px solid var(--epcg-blue); outline-offset: 2px; }
 button.blurb.clamp { font-size: 16px; line-height: 1.5; color: var(--epcg-ink); margin: 0 0 var(--epcg-space-2); min-height: 44px; }
 .story.clamp { font-size: 16px; line-height: 1.45; color: var(--epcg-ink); margin: 4px 0 0; min-height: 44px; }
@@ -1239,7 +1242,7 @@ body { background: var(--epcg-paper); }
 /* The opening screen stays on Petrol (Jason, 9 Dec 2026: "Opening screen keep as petrol"): its ground, first paint, sponsor
    tiles and install button keep their white and Petrol as before; only the screens behind it are Warm paper. */
 </style>
-<script src="boot.js?v=next-2026-12-11j"></script>
+<script src="boot.js?v=next-2026-12-11k"></script>
 </head>
 <body>
 <!-- 5 Nov 2026: the icon set, Lucide 1.68.0 (ISC licence, credited on About), self-hosted as an inline sprite: 31 glyphs, drawn
@@ -1707,6 +1710,6 @@ Some of these icons derive from Feather, copyright (c) 2013 to present Cole Bemi
     <div class="sheet-head"><svg id="gen-icon" class="ic" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><h2 id="gen-title" tabindex="-1"></h2><button id="gen-close" class="ib sheet-x" type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
   <div id="gen-body" class="sheet-body"></div>
 </dialog>
-<script type="module" src="app.js?v=next-2026-12-11j"></script>
+<script type="module" src="app.js?v=next-2026-12-11k"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 // bragging rights only: no letters, secret words, finish codes, venue card, badge or pin. The prototype's letters, codes
 // and saved progress (eph.v1, eph.v2) are not read: this build starts clean under its own key.
 
-const VERSION = 'next-2026-12-11j'; // must match version.txt; check.py compares every copy
+const VERSION = 'next-2026-12-11k'; // must match version.txt; check.py compares every copy
 // Phase 5 (3 Nov 2026): trails B and C (walk and talk), trail D (the Gecko Art Walk: walk, and the kids' gecko count, a
 // kids' version with its own stops and route and no answers), held stops (walk.held), artist credits, real handoffs.
 // ept.v1 (4 Nov 2026): {v: 1, cur, who: 'kids' | 'walk', welcome: {id, at}, safety: {trail id: 'start' | stop id},
@@ -1808,7 +1808,7 @@ function landingTop(ver, box) {
     // fix round (no scrolling on a kids' screen): the kids' description is clamped to a few lines, the whole of it one tap away
     T.blurb ? (ver === 'kids'
       ? el('button', { type: 'button', class: 'blurb clamp', id: 'kids-lead', 'data-blurb': '', 'aria-haspopup': 'dialog',
-        onclick: (e) => genSheet({ title: T.name, icon: 'book-open', kind: 'blurb', from: e.currentTarget, body: [el('p', { class: 'blurb' }, T.blurb)] }) }, T.blurb)
+        onclick: (e) => genSheet({ title: T.name, icon: 'book-open', kind: 'blurb', from: e.currentTarget, body: [el('p', { class: 'blurb' }, T.blurb)] }) }, el('span', { class: 'ct' }, T.blurb))
       : el('p', { class: 'blurb', id: 'walk-blurb', 'data-blurb': '' }, T.blurb)) : null].filter(Boolean);
 }
 function renderKids() {
@@ -2142,7 +2142,7 @@ function renderLeg(ver, fromId) {
   const leg = L.leg && L.leg.steps && L.leg.steps.length && L.leg.geo && L.leg.geo.length > 1 ? L.leg : null;
   // the grown-ups' one-line summary, two lines at most; a tap opens the whole written direction
   if (!kids && L.dir) body.append(el('button', { type: 'button', class: 'leg-dir', 'data-dir': L.rev ? 'rev' : 'fwd', 'aria-haspopup': 'dialog',
-    onclick: (e) => genSheet({ title: 'Written directions', icon: 'text', kind: 'directions', from: e.currentTarget, body: [el('div', { class: 'walk-dir', 'data-dir': L.rev ? 'rev' : 'fwd' }, el('p', {}, L.dir))] }) }, L.dir));
+    onclick: (e) => genSheet({ title: 'Written directions', icon: 'text', kind: 'directions', from: e.currentTarget, body: [el('div', { class: 'walk-dir', 'data-dir': L.rev ? 'rev' : 'fwd' }, el('p', {}, L.dir))] }) }, el('span', { class: 'leg-dir-txt' }, L.dir))); // 11 Dec 2026: Safari ignores line-clamp on a <button>, so the clamp sits on this span
   if (leg) {
     legNow = { geo: leg.geo, num: L.num };
     const ol = stepsList(leg, L.toName);
@@ -2763,7 +2763,7 @@ function solved(st, rec) {
       // a look-only stop has no story to tell (4 Nov 2026). ADAPTED fix round, 5 Nov 2026 (no scrolling on a kids' screen): the
       // story is clamped to a few lines; the whole story is one tap away, in a sheet
       rec.story ? el('button', { type: 'button', class: 'story clamp', 'data-story': '', 'aria-haspopup': 'dialog',
-        onclick: (e) => genSheet({ title: st.look_only ? 'Well spotted' : 'You found it', icon: 'star', kind: 'story', from: e.currentTarget, body: [el('p', { class: 'story-full' }, rec.story)] }) }, rec.story) : null),
+        onclick: (e) => genSheet({ title: st.look_only ? 'Well spotted' : 'You found it', icon: 'star', kind: 'story', from: e.currentTarget, body: [el('p', { class: 'story-full' }, rec.story)] }) }, el('span', { class: 'ct' }, rec.story)) : null),
     b ? bonusRow(st, rec) : null,
     joinHub ? whatNext(handoff(T, joinHub, false), 'Another trail') : null, // fix round: one row, the handoff in its sheet (one static screen)
   ];
