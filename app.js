@@ -8,7 +8,7 @@
 // bragging rights only: no letters, secret words, finish codes, venue card, badge or pin. The prototype's letters, codes
 // and saved progress (eph.v1, eph.v2) are not read: this build starts clean under its own key.
 
-const VERSION = 'next-2026-12-11h'; // must match version.txt; check.py compares every copy
+const VERSION = 'next-2026-12-11i'; // must match version.txt; check.py compares every copy
 // Phase 5 (3 Nov 2026): trails B and C (walk and talk), trail D (the Gecko Art Walk: walk, and the kids' gecko count, a
 // kids' version with its own stops and route and no answers), held stops (walk.held), artist credits, real handoffs.
 // ept.v1 (4 Nov 2026): {v: 1, cur, who: 'kids' | 'walk', welcome: {id, at}, safety: {trail id: 'start' | stop id},
