@@ -8,7 +8,7 @@
 // bragging rights only: no letters, secret words, finish codes, venue card, badge or pin. The prototype's letters, codes
 // and saved progress (eph.v1, eph.v2) are not read: this build starts clean under its own key.
 
-const VERSION = 'next-2026-12-11k'; // must match version.txt; check.py compares every copy
+const VERSION = 'next-2026-12-11l'; // must match version.txt; check.py compares every copy
 // Phase 5 (3 Nov 2026): trails B and C (walk and talk), trail D (the Gecko Art Walk: walk, and the kids' gecko count, a
 // kids' version with its own stops and route and no answers), held stops (walk.held), artist credits, real handoffs.
 // ept.v1 (4 Nov 2026): {v: 1, cur, who: 'kids' | 'walk', welcome: {id, at}, safety: {trail id: 'start' | stop id},
@@ -879,6 +879,11 @@ $('vista-tab').addEventListener('click', () => openVistas());
 // is up, both tabs sit inside the map's bottom corners (Quick navigation bottom left, Then and now bottom right, above the map
 // credit), so they scroll away with the map and never lie over a stop's words. Each route puts them back on the screen edge first;
 // showMap docks them once this screen's map is in place, so a phone with no map keeps the edge tabs and loses nothing.
+// 11 Dec 2026 (Jason, on an iPhone: "Shoulder buttons on this page doesn't work"): docked, the tabs sit inside the map's own
+// container, where MapLibre listens for touches to pan and zoom and cancels the browser's default; on iOS that can swallow the tap
+// before it becomes a click. Their touches and presses stop at the tab, so the map never sees them.
+for (const t of [$('rail-tab'), $('vista-tab')]) for (const ev of ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'mousedown', 'dblclick', 'wheel'])
+  t.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
 function dockTabs(on) {
   const tabs = [$('rail-tab'), $('vista-tab')];
   if (on && mapEl) { for (const t of tabs) { t.classList.add('in-map'); if (t.parentNode !== mapEl) mapEl.append(t); } return; }
