@@ -1,7 +1,7 @@
 // Loaded before the app. If anything in the app fails, say so on screen and offer a clean reload,
 // instead of leaving buttons that silently do nothing. The reload clears this site's caches and service worker.
 (function () {
-  var VERSION = 'next-2026-12-11e';
+  var VERSION = 'next-2026-12-11f';
   // The duck intro (4 Nov 2026): this file loads in the head, so on what looks like a first open (the plain address, no
   // welcome remembered in ept.v1) the page starts as plain Petrol instead of painting Home's empty shell while the app
   // loads, and the intro opens on Petrol. app.js lifts it as soon as it has decided; an error, or 8 s, lifts it too.
