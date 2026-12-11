@@ -14,7 +14,7 @@
 // shell, each trail's pack and TILES. It stores every tile in BOX at the SAVE_Z zooms; build_trails.py reads SHELL, BOX,
 // TILES and SAVE_Z from this file into trails-data.js, so the app and the worker never disagree.
 // Bump VERSION whenever any file in SHELL or PACKS changes; check.py fails if it has not moved.
-const VERSION = 'eph-shell-next-2026-12-11l';// 11 Dec 2026, l: the in-map shoulder tabs keep their touches from the map (iPhone taps were lost).
+const VERSION = 'eph-shell-next-2026-12-11m';// 11 Dec 2026, m: Wellington St warehouses vista line, number 170 as the photo shows.
 const V = VERSION.slice('eph-shell-'.length); // trail caches are eph-trail-<id>-<V>, the same names app.js uses
 const AUDIO = 'eph-audio-v1'; // the voice notes the app stores (build_trails.py AUDIO_CACHE; check.py compares them). Not cleared on a new version
 const TILES = 'eph-tiles-v4'; // v4: tiles at the zooms OpenFreeMap serves (v3 only took z15 to z19, and it serves z0 to z14)
