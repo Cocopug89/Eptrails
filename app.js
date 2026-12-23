@@ -8,7 +8,7 @@
 // bragging rights only: no letters, secret words, finish codes, venue card, badge or pin. The prototype's letters, codes
 // and saved progress (eph.v1, eph.v2) are not read: this build starts clean under its own key.
 
-const VERSION = 'next-2026-12-23w'; // must match version.txt; check.py compares every copy
+const VERSION = 'next-2026-12-23z'; // must match version.txt; check.py compares every copy
 // Phase 5 (3 Nov 2026): trails B and C (walk and talk), trail D (the Gecko Art Walk: walk, and the kids' gecko count, a
 // kids' version with its own stops and route and no answers), held stops (walk.held), artist credits, real handoffs.
 // ept.v1 (4 Nov 2026): {v: 1, cur, who: 'kids' | 'walk', welcome: {id, at}, safety: {trail id: 'start' | stop id},
@@ -139,7 +139,7 @@ function useTrail(tid) {
   CUR = tid; T = t; HUNT = huntOf(t);
   applyRev();
   $('draft').hidden = !(HUNT && HUNT.draft);
-  $('draft').textContent = isCount() ? 'Preview: draft gecko count, not checked on site' : 'Preview: draft clues, not checked on site';
+  $('draft').textContent = isCount() ? 'Preview: draft gecko count, not checked on site' : `Preview: draft clues${T.walked ? '' : ', not checked on site'}`; // 23 Dec 2026: a walked trail drops the rest
   $('tab-tray-label').textContent = isCount() ? 'Geckos' : 'Stars'; // ADAPTED 5 Nov 2026: the bar's label (the old tab's text)
   $('tab-tray').querySelector('use').setAttribute('href', '#i-star');
   return true;
