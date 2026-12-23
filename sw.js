@@ -14,7 +14,7 @@
 // shell, each trail's pack and TILES. It stores every tile in BOX at the SAVE_Z zooms; build_trails.py reads SHELL, BOX,
 // TILES and SAVE_Z from this file into trails-data.js, so the app and the worker never disagree.
 // Bump VERSION whenever any file in SHELL or PACKS changes; check.py fails if it has not moved.
-const VERSION = 'eph-shell-next-2026-12-23m';// 23 Dec 2026, a: trail B from Jason's site walk (a loop from the WACA, new stops and photos)
+const VERSION = 'eph-shell-next-2026-12-23n';// 23 Dec 2026, a: trail B from Jason's site walk (a loop from the WACA, new stops and photos)
 // 19 Dec 2026, b: app.js dockTabs holds the two drawer tabs instead of looking them up (route() stopped there between trails). a: trail F's Home tile (assets/home/tile-f.webp) added to SHELL; it was missing, so Home showed no trail F photo offline (found by the browser check).
 // 11 Dec 2026, n: Wellington St warehouses vista withdrawn (photo is the Pier St end, off every route).
 const V = VERSION.slice('eph-shell-'.length); // trail caches are eph-trail-<id>-<V>, the same names app.js uses
